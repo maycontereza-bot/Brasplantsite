@@ -14,7 +14,6 @@ var VAR=[
 {n:"RB985476",m:"Colheita em meio e fim de safra",a:["f","m"],e:["m","f"],d:["Produtividade","Riqueza em açúcar","Brotação de soqueira"],o:"Indicada para ambientes intermediários e favoráveis."},
 {n:"RB005014",m:"Colheita em meio e fim de safra",a:["f","m"],e:["m","f"],d:["Produtividade","Riqueza em açúcar","Perfilhamento","Responde à irrigação"],o:"Solos de fertilidade média ou alta; colheita de julho a setembro."},
 {n:"RB034045",m:"",a:["f","m","r"],e:[],d:["Rusticidade","Longevidade","Estabilidade"],o:"Boa performance em ambientes restritivos."},
-{n:"RB127825",m:"",a:["f","m","r"],e:[],d:["Produtividade","Riqueza em açúcar","Relutante ao florescimento","Responde à irrigação"],o:"Responde à melhoria da qualidade do ambiente."},
 {n:"RB075322",m:"Colheita em meio e fim de safra",a:["r"],e:["m","f"],d:["Perfilhamento","Ambientes restritivos","Produtividade"],o:"Indicada para ambientes D e E."},
 {n:"RB108519",m:"",a:["r"],e:["i","m","f"],d:["Produtividade","Brotação de soqueira","Resistência a doenças"],o:"Selecionada em solos restritivos e com déficit hídrico; colheita de junho a outubro."},
 {n:"RB07814",m:"Maturação precoce",a:[],e:["i"],d:["Precocidade","Alto teor de açúcar","Longo PUI","Baixa cor do caldo"],o:"Liberação regional no Nordeste."},
