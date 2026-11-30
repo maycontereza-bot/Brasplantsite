@@ -1,5 +1,8 @@
 // a: ambientes (f=favorável, m=intermediário, r=restritivo) | e: época de colheita (i=início, m=meio, f=fim)
 var VAR=[
+{n:"RB855156",m:"Maturação precoce",a:[],e:["i"],d:["Precocidade","Riqueza em açúcar","Alta produtividade"],o:"Colheita a partir de abril. Ambiente de produção: consulte a nossa equipe."},
+{n:"IACCTC07-7207",m:"",a:[],e:[],d:["Alta produtividade","Alta população de colmos","Brotação forte","Porte muito ereto","Boa para plantio e colheita mecânicos"],o:"Produtividade 27% acima da RB867515 nos ensaios do IAC; longevidade estimada em quatro cortes. Ambiente e época: consulte a nossa equipe."},
+{n:"RB055464",m:"",a:[],e:[],d:["Entre as mais citadas para plantio em 2026 (IAC)"],o:"Ambiente e época de colheita: consulte a nossa equipe."},
 {n:"RB127825",m:"Maturação tardia",a:["f","m"],e:["f"],d:["Alto TCH","Crescimento rápido","Alta densidade de colmos"],o:"Ambientes A, B e C; colheita de agosto a novembro, indicada para final de safra."},
 {n:"RB966928",m:"Maturação precoce",a:["f","m"],e:["i"],d:["Brotação de soqueira"],o:"Colheita típica em maio e junho."},
 {n:"RB867515",m:"Maturação média-tardia",a:["m","r"],e:["m","f"],d:["Rusticidade","Tolerância à estiagem"],o:"Vai bem em solos mais pobres."},
