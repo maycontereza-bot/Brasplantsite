@@ -1,5 +1,6 @@
 // a: ambientes (f=favorável, m=intermediário, r=restritivo) | e: época de colheita (i=início, m=meio, f=fim)
 var VAR=[
+{n:"RB127825",m:"Maturação tardia",a:["f","m"],e:["f"],d:["Alto TCH","Crescimento rápido","Alta densidade de colmos"],o:"Ambientes A, B e C; colheita de agosto a novembro, indicada para final de safra."},
 {n:"RB966928",m:"Maturação precoce",a:["f","m"],e:["i"],d:["Brotação de soqueira"],o:"Colheita típica em maio e junho."},
 {n:"RB867515",m:"Maturação média-tardia",a:["m","r"],e:["m","f"],d:["Rusticidade","Tolerância à estiagem"],o:"Vai bem em solos mais pobres."},
 {n:"RB975242",m:"Maturação média-tardia",a:["m","r"],e:["m","f"],d:["Ambientes restritivos","Produtividade","Relutante ao florescimento"],o:"Também resiste à isoporização."},
