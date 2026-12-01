@@ -120,6 +120,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 .mk.on{width:34px;height:34px;background:#1f5a30;position:relative}.mk.on:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid #2fbf55;animation:mkp 1.8s infinite}
 .mk.off{width:26px;height:26px;background:#7d8a7a;font-size:13px}.mk.vv{width:30px;height:30px;background:#a8421f;font-size:14px}.mk.go{width:28px;height:28px;background:#fff;border-color:#a8421f;color:#a8421f;font-size:14px}
 @keyframes mkp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){.mk.on:after{animation:none}}
+.cam{font-size:28px;line-height:34px;text-align:center;filter:drop-shadow(0 2px 3px #0007)}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:0 0 24px}.lgd span{display:inline-flex;align-items:center;gap:6px}.lgd i{width:12px;height:12px;border-radius:50%;display:inline-block}
 .leaflet-popup-content{font:14px/1.4 Inter,system-ui,sans-serif;margin:10px 14px}.leaflet-popup-content b{font-size:15px}
 </style>
@@ -145,7 +146,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 <div class="mach"><img class="a" data-i="operacao" alt="Caminhão, trator e equipe na frente de plantio"><img data-i="plantio1" alt="Trator plantando, vista aérea"><img data-i="plantio2" alt="Trator plantando em linhas, vista aérea"></div></div></section>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
-<section id="frentes"><div class="w"><h2>Plantio em andamento</h2><p class="sub" id="fup"></p><div id="mapa" role="region" aria-label="Mapa do Brasil com as frentes de plantio"></div><div class="lgd"><span><i style="background:#1f5a30"></i>Plantando agora</span><span><i style="background:#fff;border:2px solid #a8421f"></i>Máquina a caminho</span><span><i style="background:#7d8a7a"></i>Finalizado</span><span><i style="background:#a8421f"></i>Nosso viveiro</span></div><div class="fr" id="fr"></div></div></section>
+<section id="frentes"><div class="w"><h2>Plantio em andamento</h2><p class="sub" id="fup"></p><div id="mapa" role="region" aria-label="Mapa do Brasil com as frentes de plantio"></div><div class="lgd"><span><i style="background:#1f5a30"></i>Plantando agora</span><span>🚚 Máquina a caminho</span><span><i style="background:#7d8a7a"></i>Finalizado</span><span><i style="background:#a8421f"></i>Nosso viveiro</span></div><div class="fr" id="fr"></div></div></section>
 <section id="alcance"><div class="w"><h2>Nosso alcance</h2><p class="sub" id="aup">Estados e regiões onde a Brasplant já entregou mudas e fez plantio. Toque nos pontos para ver os detalhes.</p><div id="mapa2" class="mp" role="region" aria-label="Mapa do Brasil com os estados atendidos pela Brasplant"></div><div class="lgd"><span><i style="background:#4fae63"></i>Estados atendidos</span><span><i style="background:#1f5a30"></i>Onde já trabalhamos</span><span><i style="background:#a8421f"></i>Nosso viveiro</span></div></div></section>
 <section id="parceiras" class="dark"><div class="w"><h2>Usinas parceiras</h2><p class="sub">Usinas que compram nossas mudas e contratam o nosso serviço de plantio.</p><div class="par"><div>Usina Cedro</div><div>Usina Ester</div><div>DVPA Paracatu</div><div>Abengoa Bioenergia</div></div></div></section>
 <section id="afiliados"><div class="w"><h2>Afiliados</h2><p class="sub">Somos afiliados às principais instituições de melhoramento genético da cana-de-açúcar.</p><div class="afi"><div><b>CTC</b><span>Centro de Tecnologia Canavieira</span></div><div><b>RIDESA</b><span>Rede Interuniversitária para o Desenvolvimento do Setor Sucroenergético</span></div><div><b>IAC</b><span>Instituto Agronômico de Campinas</span></div></div></div></section>
@@ -223,7 +224,7 @@ var lb=document.getElementById("lb");
 document.querySelectorAll("#gal img").forEach(function(e){e.addEventListener("click",function(){lb.firstChild.src=e.src;lb.className="on"})});
 lb.addEventListener("click",function(){lb.className=""});
 // ====== FRENTES DE PLANTIO (editar: [usina, cidade, UF, nº de plantadoras, data de finalização "DD/MM/AAAA" ou vazio se em andamento]) ======
-var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747],"Castilho":[-20.8722,-51.4878],"Cosmópolis":[-22.6458,-47.1961],"Chapadão do Céu":[-18.4073,-52.5489],"Perolândia":[-17.5258,-52.065],"Alto Taquari":[-17.8241,-53.2792],"Mirante do Paranapanema":[-22.2904,-51.9064],"Costa Rica":[-18.5432,-53.1287],"Rio Brilhante":[-21.8019,-54.5464],"Mineiros":[-17.5654,-52.5537],"Caçu":[-18.5594,-51.1328],"Nova Alvorada do Sul":[-21.4657,-54.3825],"Mogi Mirim":[-22.4317,-46.9575]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","Plantadora a caminho da Usina Viralcool – Castilho/SP","Castilho","Usina Viralcool","SP"]];var FR_DATA="30/11/2026";
+var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747],"Castilho":[-20.8722,-51.4878],"Cosmópolis":[-22.6458,-47.1961],"Chapadão do Céu":[-18.4073,-52.5489],"Perolândia":[-17.5258,-52.065],"Alto Taquari":[-17.8241,-53.2792],"Mirante do Paranapanema":[-22.2904,-51.9064],"Costa Rica":[-18.5432,-53.1287],"Rio Brilhante":[-21.8019,-54.5464],"Mineiros":[-17.5654,-52.5537],"Caçu":[-18.5594,-51.1328],"Nova Alvorada do Sul":[-21.4657,-54.3825],"Mogi Mirim":[-22.4317,-46.9575]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","🚚 Plantadora a caminho da Usina Viralcool – Castilho/SP","Castilho","Usina Viralcool","SP"]];var FR_DATA="30/11/2026";
 function frFim(f){if(!f[4])return 0;var d=f[4].split("/");return new Date(d[2]+"-"+d[1]+"-"+d[0]+"T23:59:59-04:00").getTime()}
 function frAtiva(f){return !f[4]}
 function renderFrentes(){var t=0,na=0;FRENTES.forEach(function(f){if(frAtiva(f)){t+=f[3];na++}});var pf=document.getElementById("pf");if(pf)pf.textContent=t;
@@ -244,8 +245,13 @@ function pin(k,c,t,z,h){if(!k)return;pts.push(k);L.marker(k,{icon:ic(c,t,z),titl
 pin(COORD[VIVEIRO[0]],"vv","⌂",30,"<b>Viveiro Brasplant</b><br>"+VIVEIRO[0]+" – "+VIVEIRO[1]);
 FRENTES.forEach(function(f){var k=COORD[f[1]];if(frAtiva(f)){pin(k,"on",f[3],34,"<b>"+f[0]+"</b><br>"+f[1]+" – "+f[2]+"<br>"+f[3]+(f[3]>1?" plantadoras rodando":" plantadora rodando"));return}
 pin(k,"off","✓",26,"<b>"+f[0]+"</b><br>"+f[1]+" – "+f[2]+"<br>Plantio concluído em "+f[4]);
-var d=COORD[f[6]];if(k&&d){L.polyline([k,d],{color:"#a8421f",weight:3,dashArray:"6 8"}).addTo(MCAM);pin(d,"go","→",28,"<b>"+(f[7]||f[6])+"</b><br>"+f[6]+(f[8]?" – "+f[8]:"")+"<br>"+f[3]+(f[3]>1?" plantadoras a caminho":" plantadora a caminho"))}});
+var d=COORD[f[6]];if(k&&d){L.polyline([k,d],{color:"#a8421f",weight:3,dashArray:"6 8"}).addTo(MCAM);caminhao(k,d,f);pin(d,"go","→",28,"<b>"+(f[7]||f[6])+"</b><br>"+f[6]+(f[8]?" – "+f[8]:"")+"<br>"+f[3]+(f[3]>1?" plantadoras a caminho":" plantadora a caminho"))}});
 if(pts.length)MAPA.fitBounds(pts,{padding:[40,40],maxZoom:7})}
+// Caminhãozinho andando na rota da máquina em deslocamento
+var CAM_T=[];function caminhao(a,b,f){var t=L.marker(a,{icon:L.divIcon({className:"",html:'<div class="cam">🚚</div>',iconSize:[34,34],iconAnchor:[17,22]}),zIndexOffset:1000,title:"Plantadora a caminho da "+(f[7]||f[6])}).bindPopup("<b>Plantadora a caminho</b><br>"+f[1]+" → "+f[6]+(f[8]?" – "+f[8]:"")).addTo(MCAM);
+var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,D=9000,t0=null;
+if(rm){t.setLatLng([(a[0]+b[0])/2,(a[1]+b[1])/2]);return}
+function st(ts){if(!MCAM.hasLayer(t))return;if(t0===null)t0=ts;var p=((ts-t0)%(D+1500))/D;if(p>1)p=1;t.setLatLng([a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p]);requestAnimationFrame(st)}requestAnimationFrame(st)}
 window.addEventListener("load",mapa);
 // ====== NOSSO ALCANCE (editar: [nome do cliente/usina, cidade, UF]) ======
 // Cidade nova? Coloque as coordenadas em COORD. Os estados são pintados automaticamente.
