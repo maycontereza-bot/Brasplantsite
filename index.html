@@ -115,7 +115,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-#mapa,.mp{height:420px;border-radius:12px;border:1px solid var(--bd);margin:0 0 10px;background:#dfe7d8;z-index:1}@media(max-width:620px){#mapa,.mp{height:360px}}#mapa2{height:480px}@media(max-width:620px){#mapa2{height:400px}}.mk.pt{width:18px;height:18px;background:#1f5a30;border-width:2px}
+#mapa,.mp{height:420px;border-radius:12px;border:1px solid var(--bd);margin:0 0 10px;background:#dfe7d8;z-index:1}@media(max-width:620px){#mapa,.mp{height:360px}}#mapa,#mapa2{height:520px}@media(max-width:620px){#mapa,#mapa2{height:440px}}.mk.pt{width:18px;height:18px;background:#1f5a30;border-width:2px}
 .mk{display:flex;align-items:center;justify-content:center;border-radius:50%;font:800 15px Archivo,Arial,sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 2px 8px #0006}
 .mk.on{width:34px;height:34px;background:#1f5a30;position:relative}.mk.on:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid #2fbf55;animation:mkp 1.8s infinite}
 .mk.off{width:26px;height:26px;background:#7d8a7a;font-size:13px}.mk.vv{width:34px;height:34px;background:#a8421f;border-radius:10px}.mk.go{width:26px;height:26px;background:#fff;border:5px solid #a8421f}
@@ -253,10 +253,9 @@ return L.marker(pAt(ll,.9),{interactive:false,zIndexOffset:300,icon:L.divIcon({c
 function meio(ll){var t=0,d=[0];for(var i=1;i<ll.length;i++){t+=hv(ll[i-1],ll[i]);d.push(t)}for(i=1;i<ll.length;i++)if(d[i]>=t/2)return ll[i];return ll[0]}
 function mapa(){var el=document.getElementById("mapa");if(!el)return;if(!window.L){el.remove();var g=document.querySelector("#frentes .lgd");if(g)g.remove();return}
 if(!MAPA){MAPA=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomSnap:.25,attributionControl:true});
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png",{maxZoom:10,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Malha IBGE · Rotas OSRM'}).addTo(MAPA);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:12,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Malha IBGE · Rotas OSRM'}).addTo(MAPA);
 fetch("https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF").then(function(r){return r.json()}).then(function(g){var sig={};Object.keys(UFC).forEach(function(u){sig[UFC[u]]=u});var at={};FRENTES.forEach(function(f){at[f[2]]=1;if(f[8])at[f[8]]=1});at[VIVEIRO[1]]=1;
-L.geoJSON(g,{interactive:false,style:function(f){var u=sig[+f.properties.codarea];return at[u]?{color:"#4f7a52",weight:1.2,fillColor:"#cfe8c9",fillOpacity:.75}:{color:"#a9b4a6",weight:.8,fillColor:"#f4f6f1",fillOpacity:.7}},
-onEachFeature:function(f,ly){var u=sig[+f.properties.codarea];if(u)L.marker(ly.getBounds().getCenter(),{interactive:false,icon:L.divIcon({className:"",html:'<span class="ufl">'+u+'</span>',iconSize:[30,16],iconAnchor:[15,8]})}).addTo(MAPA)}}).addTo(MAPA).bringToBack()}).catch(function(){})}
+L.geoJSON(g,{interactive:false,style:function(f){var u=sig[+f.properties.codarea];return at[u]?{color:"#2f7d3f",weight:1.5,fillColor:"#4fae63",fillOpacity:.18}:{color:"#8f9a8c",weight:.7,fillOpacity:0}}}).addTo(MAPA).bringToBack()}).catch(function(){})}
 if(MCAM)MAPA.removeLayer(MCAM);MCAM=L.layerGroup().addTo(MAPA);var pts=[],V=COORD[VIVEIRO[0]],lista=[],jobs=[];
 function ic(c,t,z){return L.divIcon({className:"",html:'<div class="mk '+c+'">'+t+'</div>',iconSize:[z,z],iconAnchor:[z/2,z/2],popupAnchor:[0,-z/2]})}
 function pin(k,c,t,z,h,lb){if(!k)return;pts.push(k);var m=L.marker(k,{icon:ic(c,t,z),title:h.replace(/<[^>]+>/g," "),zIndexOffset:c==="on"?600:c==="vv"?500:0}).bindPopup(h).addTo(MCAM);if(lb)m.bindTooltip(lb,{permanent:true,direction:"right",offset:[z/2,0],className:"cl"})}
@@ -267,7 +266,7 @@ FRENTES.forEach(function(f){var k=COORD[f[1]];if(frAtiva(f)){pin(k,"on",f[3],36,
 var d=COORD[f[6]];if(V&&k)linha(V,k,"#7d8a7a",false,"Viveiro → "+f[0]+" ("+f[1]+"/"+f[2]+") · finalizado",4);pin(k,"off","✓",24,"<b>"+f[0]+"</b><br>"+f[1]+" – "+f[2]+"<br>Plantio concluído em "+f[4],(d?"":f[0]+" · ")+f[1]);
 if(k&&d){pin(d,"go","",26,"<b>"+(f[7]||f[6])+"</b><br>"+f[6]+(f[8]?" – "+f[8]:"")+"<br>"+f[3]+(f[3]>1?" plantadoras a caminho":" plantadora a caminho"),(f[7]||f[6])+" · "+f[6]);
 linha(k,d,"#a8421f",true,"🚚 "+f[1]+" → "+(f[7]||f[6])+" ("+f[6]+(f[8]?"/"+f[8]:"")+") · em deslocamento",2,function(r){caminhao(r.ll,f)});if(V)linha(V,d,"#8a6b4e",false,"Viveiro → "+(f[7]||f[6])+" ("+f[6]+(f[8]?"/"+f[8]:"")+") · próxima frente",3)}});
-if(pts.length)MAPA.fitBounds(pts,{padding:L.Browser.mobile?[30,30]:[50,90],maxZoom:7});
+MAPA.fitBounds([[5.3,-73.99],[-33.75,-34.79]],{padding:[6,6]});
 Promise.all(jobs).then(function(){var el=document.getElementById("dist");if(!el)return;lista.sort(function(a,b){return a[0]-b[0]});
 el.innerHTML="<h3>Distâncias</h3>"+lista.map(function(x){return '<div class="dr"><span>'+x[1]+'</span><b>'+km(x[2].km)+'</b></div>'}).join("")+'<p class="dn">'+(lista.some(function(x){return !x[2].road})?"Distâncias aproximadas, algumas em linha reta.":"Distâncias aproximadas por estrada.")+'</p>'})}
 // Caminhãozinho andando pela estrada da máquina em deslocamento
@@ -286,11 +285,11 @@ function alcance(){var el=document.getElementById("mapa2");if(!el)return;if(!win
 var ufs={};ALCANCE.forEach(function(a){ufs[a[2]]=1});ufs[VIVEIRO[1]]=1;var lu=Object.keys(ufs);
 document.getElementById("aup").textContent="Já atendemos clientes em "+lu.length+" estados ("+lu.sort().join(", ")+"). Toque nos pontos para ver os detalhes.";
 var m=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomSnap:.5});
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:10,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Malha: IBGE'}).addTo(m);
+L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:12,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Malha: IBGE'}).addTo(m);
 m.fitBounds([[5.3,-74],[-33.8,-34.8]]);
 var on={};lu.forEach(function(u){if(UFC[u])on[UFC[u]]=u});
 fetch("https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF").then(function(r){return r.json()}).then(function(g){
-L.geoJSON(g,{style:function(f){var a=on[+f.properties.codarea];return a?{color:"#1f5a30",weight:1.5,fillColor:"#4fae63",fillOpacity:.55}:{color:"#9aa597",weight:.8,fillColor:"#ffffff",fillOpacity:.15}},
+L.geoJSON(g,{style:function(f){var a=on[+f.properties.codarea];return a?{color:"#1f5a30",weight:1.5,fillColor:"#4fae63",fillOpacity:.3}:{color:"#9aa597",weight:.8,fillColor:"#ffffff",fillOpacity:.15}},
 onEachFeature:function(f,ly){var a=on[+f.properties.codarea];if(a){var n=ALCANCE.filter(function(x){return x[2]===a});ly.bindPopup("<b>"+a+"</b><br>"+(n.length?n.map(function(x){return (x[0]===x[1]||!x[1])?x[0]:x[0]+" ("+x[1]+")"}).join("<br>"):"")+(a===VIVEIRO[1]?(n.length?"<br>":"")+"Viveiro em "+VIVEIRO[0]:""))}}}).addTo(m).bringToBack()}).catch(function(){});
 function ic(c,t,z){return L.divIcon({className:"",html:'<div class="mk '+c+'">'+t+'</div>',iconSize:[z,z],iconAnchor:[z/2,z/2],popupAnchor:[0,-z/2]})}
 var k=COORD[VIVEIRO[0]];if(k)L.marker(k,{icon:ic("vv","⌂",30),zIndexOffset:500,title:"Viveiro Brasplant"}).bindPopup("<b>Viveiro Brasplant</b><br>"+VIVEIRO[0]+" – "+VIVEIRO[1]).addTo(m);
