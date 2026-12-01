@@ -113,6 +113,16 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 #noticias .nd{color:var(--mut);font-size:14px;margin:-18px 0 22px}
 .pe .vars li{align-items:center}.pe .q{font:700 20px Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--g);white-space:nowrap;text-align:right}.pe .q small{display:block;font:400 13px Inter,system-ui,sans-serif;color:var(--mut)}.pe .tt{margin-top:14px;font-weight:700}
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+#mapa{height:420px;border-radius:12px;border:1px solid var(--bd);margin:0 0 10px;background:#dfe7d8;z-index:1}@media(max-width:620px){#mapa{height:360px}}
+.mk{display:flex;align-items:center;justify-content:center;border-radius:50%;font:800 15px Archivo,Arial,sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 2px 8px #0006}
+.mk.on{width:34px;height:34px;background:#1f5a30;position:relative}.mk.on:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid #2fbf55;animation:mkp 1.8s infinite}
+.mk.off{width:26px;height:26px;background:#7d8a7a;font-size:13px}.mk.vv{width:30px;height:30px;background:#a8421f;font-size:14px}.mk.go{width:28px;height:28px;background:#fff;border-color:#a8421f;color:#a8421f;font-size:14px}
+@keyframes mkp{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}@media(prefers-reduced-motion:reduce){.mk.on:after{animation:none}}
+.lgd{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mut);margin:0 0 24px}.lgd span{display:inline-flex;align-items:center;gap:6px}.lgd i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.leaflet-popup-content{font:14px/1.4 Inter,system-ui,sans-serif;margin:10px 14px}.leaflet-popup-content b{font-size:15px}
+</style>
 </head>
 <body>
 <header><div class="w"><a class="logo" href="#" aria-label="Brasplant Mudas, início"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 36C32 21 41 12 55 10C56 25 47 35 32 36Z" fill="#8fd49b"/><path d="M32 42C32 31 25 25 13 25C12 36 20 42 32 42Z" fill="#4fae63"/><rect x="30" y="34" width="4" height="22" rx="2" fill="#fff"/><path d="M12 58h40" stroke="#e0734a" stroke-width="3.5" stroke-linecap="round"/></svg><span class="lw"><b>Brasplant</b><i>Mudas</i></span></a>
@@ -134,7 +144,8 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 <img data-i="maquina" alt="Transplantadora sobre caminhão com guindaste"></div>
 <div class="mach"><img class="a" data-i="operacao" alt="Caminhão, trator e equipe na frente de plantio"><img data-i="plantio1" alt="Trator plantando, vista aérea"><img data-i="plantio2" alt="Trator plantando em linhas, vista aérea"></div></div></section>
 
-<section id="frentes"><div class="w"><h2>Plantio em andamento</h2><p class="sub" id="fup"></p><div class="fr" id="fr"></div></div></section>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<section id="frentes"><div class="w"><h2>Plantio em andamento</h2><p class="sub" id="fup"></p><div id="mapa" role="region" aria-label="Mapa do Brasil com as frentes de plantio"></div><div class="lgd"><span><i style="background:#1f5a30"></i>Plantando agora</span><span><i style="background:#fff;border:2px solid #a8421f"></i>Máquina a caminho</span><span><i style="background:#7d8a7a"></i>Finalizado</span><span><i style="background:#a8421f"></i>Nosso viveiro</span></div><div class="fr" id="fr"></div></div></section>
 <section id="parceiras" class="dark"><div class="w"><h2>Usinas parceiras</h2><p class="sub">Usinas que compram nossas mudas e contratam o nosso serviço de plantio.</p><div class="par"><div>Usina Cedro</div><div>Usina Ester</div><div>DVPA Paracatu</div><div>Abengoa Bioenergia</div></div></div></section>
 <section id="afiliados"><div class="w"><h2>Afiliados</h2><p class="sub">Somos afiliados às principais instituições de melhoramento genético da cana-de-açúcar.</p><div class="afi"><div><b>CTC</b><span>Centro de Tecnologia Canavieira</span></div><div><b>RIDESA</b><span>Rede Interuniversitária para o Desenvolvimento do Setor Sucroenergético</span></div><div><b>IAC</b><span>Instituto Agronômico de Campinas</span></div></div></div></section>
 <section id="viveiro"><div class="w two">
@@ -211,7 +222,7 @@ var lb=document.getElementById("lb");
 document.querySelectorAll("#gal img").forEach(function(e){e.addEventListener("click",function(){lb.firstChild.src=e.src;lb.className="on"})});
 lb.addEventListener("click",function(){lb.className=""});
 // ====== FRENTES DE PLANTIO (editar: [usina, cidade, UF, nº de plantadoras, data de finalização "DD/MM/AAAA" ou vazio se em andamento]) ======
-var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","Plantadora a caminho da Usina Viralcool – Castilho/SP"]];var FR_DATA="30/11/2026";
+var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747],"Castilho":[-20.8722,-51.4878],"Mogi Mirim":[-22.4317,-46.9575]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","Plantadora a caminho da Usina Viralcool – Castilho/SP","Castilho","Usina Viralcool","SP"]];var FR_DATA="30/11/2026";
 function frFim(f){if(!f[4])return 0;var d=f[4].split("/");return new Date(d[2]+"-"+d[1]+"-"+d[0]+"T23:59:59-04:00").getTime()}
 function frAtiva(f){return !f[4]}
 function renderFrentes(){var t=0,na=0;FRENTES.forEach(function(f){if(frAtiva(f)){t+=f[3];na++}});var pf=document.getElementById("pf");if(pf)pf.textContent=t;
@@ -220,6 +231,21 @@ document.getElementById("fr").innerHTML=FRENTES.map(function(f){if(!frAtiva(f))r
 function wl(c){var k=COORD[c];return k?"https://www.windy.com/"+k[0]+"/"+k[1]+"?rain,"+k[0]+","+k[1]+",8":"https://www.windy.com"}
 function chuva(){document.querySelectorAll("[data-c]").forEach(function(el){var k=COORD[el.getAttribute("data-c")];if(!k){el.remove();return}fetch("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat="+k[0].toFixed(4)+"&lon="+k[1].toFixed(4)).then(function(r){return r.json()}).then(function(j){var d={};j.properties.timeseries.forEach(function(t){var x=t.data.next_6_hours;if(!x)return;var dt=new Date(t.time);var key=dt.toLocaleDateString("pt-BR",{timeZone:"America/Sao_Paulo"});d[key]=(d[key]||0)+(x.details.precipitation_amount||0)});var ks=Object.keys(d).slice(0,3);if(!ks.length)throw 0;el.innerHTML="Previsão (mm): "+ks.map(function(q,i){return(i?q.slice(0,5):"hoje")+" <b style='display:inline'>"+d[q].toFixed(0)+"</b>"}).join(" · ")+"<br><small>Fonte: MET Norway</small>"}).catch(function(){el.remove()})})}
 renderFrentes();
+// ====== MAPA DAS FRENTES ======
+// Usa as FRENTES acima. Cidade nova? Adicione as coordenadas em COORD (lat, long).
+var VIVEIRO=["Mogi Mirim","SP"],MAPA=null,MCAM=null;
+function mapa(){var el=document.getElementById("mapa");if(!el)return;if(!window.L){el.remove();document.querySelector(".lgd").remove();return}
+if(!MAPA){MAPA=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomSnap:.5});
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAPA)}
+if(MCAM)MAPA.removeLayer(MCAM);MCAM=L.layerGroup().addTo(MAPA);var pts=[];
+function ic(c,t,z){return L.divIcon({className:"",html:'<div class="mk '+c+'">'+t+'</div>',iconSize:[z,z],iconAnchor:[z/2,z/2],popupAnchor:[0,-z/2]})}
+function pin(k,c,t,z,h){if(!k)return;pts.push(k);L.marker(k,{icon:ic(c,t,z),title:h.replace(/<[^>]+>/g," ")}).bindPopup(h).addTo(MCAM)}
+pin(COORD[VIVEIRO[0]],"vv","⌂",30,"<b>Viveiro Brasplant</b><br>"+VIVEIRO[0]+" – "+VIVEIRO[1]);
+FRENTES.forEach(function(f){var k=COORD[f[1]];if(frAtiva(f)){pin(k,"on",f[3],34,"<b>"+f[0]+"</b><br>"+f[1]+" – "+f[2]+"<br>"+f[3]+(f[3]>1?" plantadoras rodando":" plantadora rodando"));return}
+pin(k,"off","✓",26,"<b>"+f[0]+"</b><br>"+f[1]+" – "+f[2]+"<br>Plantio concluído em "+f[4]);
+var d=COORD[f[6]];if(k&&d){L.polyline([k,d],{color:"#a8421f",weight:3,dashArray:"6 8"}).addTo(MCAM);pin(d,"go","→",28,"<b>"+(f[7]||f[6])+"</b><br>"+f[6]+(f[8]?" – "+f[8]:"")+"<br>"+f[3]+(f[3]>1?" plantadoras a caminho":" plantadora a caminho"))}});
+if(pts.length)MAPA.fitBounds(pts,{padding:[40,40],maxZoom:7})}
+window.addEventListener("load",mapa);
 // ====== PLANILHA (opcional) ======
 // Cole aqui o link CSV publicado do Google Sheets (Arquivo > Compartilhar > Publicar na web > CSV).
 // Planilha 1 (uma linha): total_mudas, data_ref (AAAA-MM-DDTHH:MM:SS-03:00), mudas_por_dia
@@ -228,7 +254,7 @@ var SHEET_PLANTOMETRO_CSV="";
 var SHEET_FRENTES_CSV="";
 function csvRows(t){return t.trim().split(/\r?\n/).slice(1).map(function(l){return l.split(",").map(function(c){return c.trim()})})}
 if(SHEET_PLANTOMETRO_CSV){fetch(SHEET_PLANTOMETRO_CSV).then(function(r){return r.text()}).then(function(t){var r=csvRows(t)[0];if(r){PM_BASE=parseFloat(r[0]);pmR=new Date(r[1]).getTime();PM_DIA=parseFloat(r[2]);PM_SHEET=true;document.getElementById("pdia").textContent=PM_DIA.toLocaleString("pt-BR");pmTick()}}).catch(function(){})}
-if(SHEET_FRENTES_CSV){fetch(SHEET_FRENTES_CSV).then(function(r){return r.text()}).then(function(t){var rows=csvRows(t);if(rows.length){FRENTES=rows.map(function(r){return[r[0],r[1],r[2],parseInt(r[3],10),r[4]||"",r[5]||""]});FR_DATA=new Date().toLocaleDateString("pt-BR");renderFrentes()}}).catch(function(){})}
+if(SHEET_FRENTES_CSV){fetch(SHEET_FRENTES_CSV).then(function(r){return r.text()}).then(function(t){var rows=csvRows(t);if(rows.length){FRENTES=rows.map(function(r){return[r[0],r[1],r[2],parseInt(r[3],10),r[4]||"",r[5]||"",r[6]||"",r[7]||"",r[8]||""]});FR_DATA=new Date().toLocaleDateString("pt-BR");renderFrentes();mapa()}}).catch(function(){})}
 // ====== PLANTÔMETRO ======
 // Ritmo do plantio: HA_DIA hectares por dia por plantadora; mudas por hectare = 10.000 / (entre linhas x entre mudas).
 var HA_DIA=3,ESP_LINHA=1.5,ESP_MUDA={"Usina Cedro":0.6,"Usina DVPA":0.7};
