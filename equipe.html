@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Painel da equipe | Brasplant Mudas</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0f2a17">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--g:#0f2a17;--g2:#1f5a30;--bg:#f1f5ee;--sf:#fff;--tx:#17251b;--mut:#5b6b5f;--bd:#d6dfd2;--soil:#b4421f;--bad:#b3261e;--ok:#1f7a3a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom,0)}
+header{background:var(--g);color:#fff;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:5}
+header b{font-size:18px}header small{display:block;font-size:12px;opacity:.8}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:19px;margin:22px 0 8px}h3{font-size:16px;margin:0 0 6px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:16px;margin:12px 0}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--tx);min-height:46px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid #7ab887;outline-offset:1px}
+button,.bt{font:700 16px/1.2 inherit;font-family:inherit;border:0;border-radius:8px;padding:12px 18px;min-height:46px;cursor:pointer;background:var(--soil);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.s,.bt.s{background:#fff;color:var(--g2);border:2px solid var(--g2)}button.p{background:var(--g2)}button.d{background:#fff;color:var(--bad);border:1px solid var(--bad);min-height:40px;padding:6px 12px;font-size:14px}
+button:disabled{opacity:.55}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.tabs button{flex:none;background:#fff;color:var(--g2);border:1px solid var(--bd)}.tabs button.on{background:var(--g2);color:#fff}
+.msg{padding:10px 12px;border-radius:8px;margin:10px 0;font-size:15px}.msg.e{background:#fdecea;color:var(--bad)}.msg.o{background:#e6f4ea;color:var(--ok)}.msg.i{background:#eef3ff;color:#27408b}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.tot div{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:12px}.tot small{color:var(--mut);display:block;font-size:13px}.tot b{font-size:20px}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+.li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd)}.li:last-child{border:0}.li .v{font-weight:700;white-space:nowrap;text-align:right}.li small{color:var(--mut);display:block}
+.pj{display:block;width:100%;text-align:left;background:var(--sf);color:var(--tx);border:1px solid var(--bd);margin:10px 0;padding:14px;font-weight:400}
+.pj b{display:block;font-size:17px}.pj span{color:var(--mut);font-size:14px}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;margin:6px 0}.chk input{width:22px;min-height:22px;height:22px}
+.mut{color:var(--mut);font-size:14px}.bk{background:none;color:var(--g2);padding:6px 0;min-height:40px;font-weight:600}
+a.l{color:var(--g2);font-weight:600}
+</style></head><body>
+<div id="app"></div>
+<script src="equipe-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+(function(){
+var app=document.getElementById("app"),sb=null,eu=null,perfil=null,view={t:"home"},recup=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function brl(n){return Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})}
+function dt(s){var p=String(s).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:s}
+function num(s){s=String(s).trim().replace(/[R$\s]/g,"");if(s.indexOf(",")>-1)s=s.replace(/\./g,"").replace(",",".");var n=parseFloat(s);return isFinite(n)?Math.round(n*100)/100:NaN}
+function hoje(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function $(id){return document.getElementById(id)}
+function msg(id,t,k){var e=$(id);if(e)e.innerHTML=t?'<div class="msg '+(k||"e")+'">'+esc(t)+'</div>':""}
+function podeApagar(l){return adm()||(l.criado_por===eu.id&&l.tipo==="custo"&&(Date.now()-new Date(l.criado_em).getTime())<86400000)}
+function adm(){return perfil&&perfil.papel==="admin"}
+function head(){return '<header><div><b>Brasplant Mudas</b><small>Painel da equipe'+(perfil?" · "+esc(perfil.nome||perfil.email)+" ("+esc(perfil.papel)+")":"")+'</small></div>'+(eu?'<button class="s" id="sair">Sair</button>':'<a class="bt s" href="index.html">Site</a>')+'</header>'}
+function shell(h){app.innerHTML=head()+"<main>"+h+"</main>";var s=$("sair");if(s)s.onclick=function(){sb.auth.signOut()}}
+function erroMsg(e){var m=(e&&e.message)||String(e);if(/Invalid login/i.test(m))return"E-mail ou senha incorretos.";if(/already registered/i.test(m))return"Este e-mail já tem conta. Use Entrar.";if(/Email not confirmed/i.test(m))return"Confirme seu e-mail pelo link que enviamos e tente de novo.";if(/row-level security|permission/i.test(m))return"Sem permissão para esta ação.";return m}
+
+/* ---------- Login ---------- */
+function telaLogin(modo){
+ modo=modo||"entrar";var nova=modo==="criar";
+ shell('<h1>'+(nova?"Criar conta":"Entrar")+'</h1><p class="mut">Acesso da equipe de plantio. '+(nova?"Use o mesmo e-mail que recebeu o convite.":"")+'</p><div class="card"><div id="m"></div><form id="f" novalidate><label for="em">E-mail</label><input id="em" type="email" autocomplete="email" inputmode="email" required><label for="pw">Senha'+(nova?" (mínimo 8 caracteres)":"")+'</label><input id="pw" type="password" autocomplete="'+(nova?"new-password":"current-password")+'" required><p style="margin:16px 0 0"><button class="p" type="submit" style="width:100%">'+(nova?"Criar conta":"Entrar")+'</button></p></form><p style="margin:14px 0 0"><button class="bk" id="alt" type="button">'+(nova?"Já tenho conta: entrar":"Recebi um convite: criar conta")+'</button>'+(nova?"":'<br><button class="bk" id="esq" type="button">Esqueci a senha</button>')+'</p></div>');
+ $("alt").onclick=function(){telaLogin(nova?"entrar":"criar")};
+ if($("esq"))$("esq").onclick=function(){var e=$("em").value.trim();if(!e){msg("m","Digite seu e-mail e toque de novo em Esqueci a senha.");return}sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname}).then(function(r){msg("m",r.error?erroMsg(r.error):"Enviamos um link para redefinir a senha. Veja seu e-mail.",r.error?"e":"o")})};
+ $("f").onsubmit=function(ev){ev.preventDefault();var e=$("em").value.trim(),p=$("pw").value;if(!e||!p){msg("m","Preencha e-mail e senha.");return}if(nova&&p.length<8){msg("m","A senha precisa ter pelo menos 8 caracteres.");return}
+  var b=ev.target.querySelector("button[type=submit]");b.disabled=true;msg("m","");
+  (nova?sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin+location.pathname}}):sb.auth.signInWithPassword({email:e,password:p})).then(function(r){b.disabled=false;
+   if(r.error){msg("m",erroMsg(r.error));return}
+   if(nova&&!(r.data&&r.data.session)){msg("m","Conta criada. Enviamos um link de confirmação para o seu e-mail. Toque nele e depois volte aqui para entrar.","o")}
+  })}
+}
+function telaNovaSenha(){
+ shell('<h1>Nova senha</h1><div class="card"><div id="m"></div><form id="f"><label for="pw">Nova senha (mínimo 8 caracteres)</label><input id="pw" type="password" autocomplete="new-password"><p style="margin:16px 0 0"><button class="p" type="submit" style="width:100%">Salvar senha</button></p></form></div>');
+ $("f").onsubmit=function(ev){ev.preventDefault();var p=$("pw").value;if(p.length<8){msg("m","Mínimo de 8 caracteres.");return}sb.auth.updateUser({password:p}).then(function(r){if(r.error){msg("m",erroMsg(r.error));return}recup=false;iniciar()})}
+}
+
+/* ---------- Dados ---------- */
+function carregarPerfil(){return sb.from("perfis").select("*").eq("id",eu.id).maybeSingle().then(function(r){perfil=r.data||null})}
+function totais(lista){var t={custo:0,receita:0};lista.forEach(function(l){t[l.tipo]+=Number(l.valor)});return t}
+function blocoTot(t){return '<div class="tot"><div><small>Custos</small><b>'+brl(t.custo)+'</b></div>'+(adm()?'<div><small>Faturamento</small><b>'+brl(t.receita)+'</b></div><div><small>Resultado</small><b class="'+(t.receita-t.custo<0?"neg":"pos")+'">'+brl(t.receita-t.custo)+'</b></div>':"")+'</div>'}
+
+/* ---------- Início ---------- */
+function telaHome(){
+ shell('<h1>Projetos</h1><p class="mut">Toque em um projeto para lançar custos e ver os valores.</p><div id="m"></div><div id="tabs"></div><div id="c"><p class="mut">Carregando…</p></div>');
+ if(adm()){$("tabs").innerHTML='<div class="tabs"><button class="on" disabled>Projetos</button><button id="tEq">Equipe e convites</button></div>';$("tEq").onclick=function(){view={t:"equipe"};render()}}
+ Promise.all([sb.from("projetos").select("*").order("nome"),sb.from("lancamentos").select("projeto_id,tipo,valor")]).then(function(r){
+  if(r[0].error||r[1].error){$("c").innerHTML="";msg("m",erroMsg(r[0].error||r[1].error));return}
+  var P=r[0].data||[],L=r[1].data||[],h="";
+  P.forEach(function(p){var t=totais(L.filter(function(l){return l.projeto_id===p.id}));h+='<button class="pj" data-p="'+esc(p.id)+'"><b>'+esc(p.nome)+(p.ativo===false?" (encerrado)":"")+'</b><span>'+(p.cliente?esc(p.cliente)+" · ":"")+"Custos "+brl(t.custo)+(adm()?" · Faturamento "+brl(t.receita):"")+'</span></button>'});
+  if(!P.length)h='<div class="card">'+(adm()?"Nenhum projeto ainda. Crie o primeiro abaixo.":"Você ainda não foi adicionado a nenhum projeto. Fale com o administrador.")+'</div>';
+  if(adm()){var g=totais(L);h+='<h2>Total geral</h2>'+blocoTot(g)+'<h2>Novo projeto</h2><div class="card"><div id="m2"></div><form id="np"><label for="pn">Nome do projeto</label><input id="pn" placeholder="Ex.: Usina Cedro – Paranaíba/MS"><label for="pc">Cliente (opcional)</label><input id="pc"><p style="margin:14px 0 0"><button class="p" type="submit">Criar projeto</button></p></form></div>'}
+  $("c").innerHTML=h;
+  [].forEach.call(document.querySelectorAll(".pj"),function(b){b.onclick=function(){view={t:"proj",id:b.getAttribute("data-p")};render()}});
+  if(adm())$("np").onsubmit=function(ev){ev.preventDefault();var n=$("pn").value.trim();if(!n){msg("m2","Digite o nome do projeto.");return}sb.from("projetos").insert({nome:n,cliente:$("pc").value.trim()||null}).then(function(r){if(r.error){msg("m2",erroMsg(r.error));return}telaHome()})}
+ })
+}
+
+/* ---------- Projeto ---------- */
+function telaProj(){
+ shell('<button class="bk" id="vt">← Projetos</button><div id="m"></div><div id="c"><p class="mut">Carregando…</p></div>');
+ $("vt").onclick=function(){view={t:"home"};render()};
+ Promise.all([sb.from("projetos").select("*").eq("id",view.id).maybeSingle(),sb.from("lancamentos").select("*").eq("projeto_id",view.id).order("data",{ascending:false})]).then(function(r){
+  if(r[0].error||r[1].error||!r[0].data){$("c").innerHTML="";msg("m",r[0].error||r[1].error?erroMsg(r[0].error||r[1].error):"Projeto não encontrado.");return}
+  var p=r[0].data,L=r[1].data||[];
+  var h='<h1>'+esc(p.nome)+'</h1><p class="mut">'+esc(p.cliente||"")+'</p>'+blocoTot(totais(L));
+  h+='<h2>Novo lançamento</h2><div class="card"><div id="m2"></div><form id="fl" novalidate>'
+   +(adm()?'<label for="lt">Tipo</label><select id="lt"><option value="custo">Custo (gasto)</option><option value="receita">Faturamento (receita)</option></select>':'<input type="hidden" id="lt" value="custo">')
+   +'<div class="row"><div><label for="ld">Data</label><input id="ld" type="date" value="'+hoje()+'"></div><div><label for="lv">Valor (R$)</label><input id="lv" inputmode="decimal" placeholder="0,00"></div></div>'
+   +'<label for="lc">Categoria</label><select id="lc"><option>Combustível</option><option>Mão de obra</option><option>Alimentação</option><option>Hospedagem</option><option>Peças e manutenção</option><option>Insumos</option><option>Frete</option><option>Outros</option></select>'
+   +'<label for="ls">Descrição</label><input id="ls" placeholder="Ex.: Diesel S10 – trator 2"><label for="ln">Número da nota (opcional)</label><input id="ln" inputmode="text">'
+   +'<label for="la">Foto da nota (opcional)</label><input id="la" type="file" accept="image/*,application/pdf" capture="environment" style="padding:9px"><p style="margin:14px 0 0"><button class="p" type="submit" style="width:100%">Lançar</button></p></form></div>';
+  h+='<h2>Lançamentos</h2><div class="card" id="ll">'+(L.length?"":'<span class="mut">Nenhum lançamento ainda.</span>')+L.map(function(l){return '<div class="li"><div><b>'+esc(l.descricao)+'</b><small>'+dt(l.data)+" · "+(l.tipo==="receita"?"Faturamento":esc(l.categoria||"Custo"))+(l.nota_numero?" · NF "+esc(l.nota_numero):"")+'</small>'+(l.nota_arquivo?'<a class="l" href="#" data-n="'+esc(l.nota_arquivo)+'">Ver nota</a> ':"")+''+(podeApagar(l)?'<button class="d" data-x="'+esc(l.id)+'" data-f="'+esc(l.nota_arquivo||"")+'">Apagar</button>':"")+'</div><div class="v '+(l.tipo==="receita"?"pos":"")+'">'+(l.tipo==="receita"?"+ ":"")+brl(l.valor)+'</div></div>'}).join("")+'</div>';
+  if(adm())h+='<h2>Equipe neste projeto</h2><div class="card" id="eqp"></div><p><button class="s" id="csv">Baixar planilha (CSV)</button></p>';
+  $("c").innerHTML=h;
+  $("fl").onsubmit=function(ev){ev.preventDefault();var v=num($("lv").value),ds=$("ls").value.trim();if(!ds){msg("m2","Escreva a descrição.");return}if(!(v>0)){msg("m2","Digite um valor maior que zero. Ex.: 1.250,90");return}if(!$("ld").value){msg("m2","Escolha a data.");return}
+   var b=ev.target.querySelector("button[type=submit]");b.disabled=true;msg("m2","");
+   var f=$("la").files&&$("la").files[0],arq=null,up=Promise.resolve();
+   if(f){if(f.size>10*1024*1024){b.disabled=false;msg("m2","O arquivo da nota passa de 10 MB.");return}var ext=(f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"jpg";arq=p.id+"/"+Date.now()+"-"+Math.random().toString(36).slice(2,8)+"."+ext;up=sb.storage.from("notas").upload(arq,f,{contentType:f.type||"image/jpeg"})}
+   up.then(function(u){if(u&&u.error){throw u.error}return sb.from("lancamentos").insert({projeto_id:p.id,tipo:$("lt").value,data:$("ld").value,categoria:$("lt").value==="custo"?$("lc").value:null,descricao:ds,valor:v,nota_numero:$("ln").value.trim()||null,nota_arquivo:arq,criado_por:eu.id})}).then(function(r){if(r.error)throw r.error;telaProj()}).catch(function(e){b.disabled=false;msg("m2",erroMsg(e))})};
+  [].forEach.call(document.querySelectorAll("[data-n]"),function(a){a.onclick=function(ev){ev.preventDefault();sb.storage.from("notas").createSignedUrl(a.getAttribute("data-n"),300).then(function(r){if(r.error||!r.data){msg("m",erroMsg(r.error||"Não foi possível abrir a nota."));return}window.open(r.data.signedUrl,"_blank")})}});
+  [].forEach.call(document.querySelectorAll("[data-x]"),function(x){x.onclick=function(){if(x.getAttribute("data-c")!=="1"){x.setAttribute("data-c","1");x.textContent="Confirmar?";return}var f=x.getAttribute("data-f");sb.from("lancamentos").delete().eq("id",x.getAttribute("data-x")).then(function(r){if(r.error){msg("m",erroMsg(r.error));return}if(f&&adm())sb.storage.from("notas").remove([f]);telaProj()})}});
+  if(adm()){
+   Promise.all([sb.from("perfis").select("*").order("email"),sb.from("membros").select("*").eq("projeto_id",p.id)]).then(function(q){var U=(q[0].data||[]).filter(function(u){return u.papel!=="admin"}),M=(q[1].data||[]).map(function(m){return m.user_id});
+    $("eqp").innerHTML=U.length?U.map(function(u){return '<label class="chk"><input type="checkbox" data-u="'+esc(u.id)+'"'+(M.indexOf(u.id)>-1?" checked":"")+'> '+esc(u.nome||u.email)+' <span class="mut">'+esc(u.email)+'</span></label>'}).join(""):'<span class="mut">Nenhum colaborador ainda. Convide em Equipe e convites.</span>';
+    [].forEach.call(document.querySelectorAll("[data-u]"),function(c){c.onchange=function(){var uid=c.getAttribute("data-u");(c.checked?sb.from("membros").insert({projeto_id:p.id,user_id:uid}):sb.from("membros").delete().eq("projeto_id",p.id).eq("user_id",uid)).then(function(r){if(r.error){c.checked=!c.checked;msg("m",erroMsg(r.error))}})}})});
+   $("csv").onclick=function(){var rows=[["Data","Tipo","Categoria","Descrição","Nº nota","Valor"]].concat(L.map(function(l){return[dt(l.data),l.tipo==="receita"?"Faturamento":"Custo",l.categoria||"",l.descricao,l.nota_numero||"",String(l.valor).replace(".",",")]}));var csv="﻿"+rows.map(function(r){return r.map(function(c){return'"'+String(c).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=("lancamentos-"+p.nome).replace(/[^a-zA-Z0-9]+/g,"-")+".csv";document.body.appendChild(a);a.click();a.remove()}
+  }
+ })
+}
+
+/* ---------- Equipe e convites (admin) ---------- */
+function telaEquipe(){
+ shell('<div class="tabs"><button id="tP">Projetos</button><button class="on" disabled>Equipe e convites</button></div><h1>Equipe e convites</h1><div id="m"></div><div id="c"><p class="mut">Carregando…</p></div>');
+ $("tP").onclick=function(){view={t:"home"};render()};
+ Promise.all([sb.from("projetos").select("*").order("nome"),sb.from("perfis").select("*").order("email"),sb.from("convites").select("*").order("criado_em",{ascending:false})]).then(function(r){
+  var e=r[0].error||r[1].error||r[2].error;if(e){$("c").innerHTML="";msg("m",erroMsg(e));return}
+  var P=r[0].data||[],U=r[1].data||[],C=r[2].data||[],h='<h2>Convidar alguém</h2><div class="card"><div id="m2"></div><form id="fc" novalidate><label for="ce">E-mail da pessoa</label><input id="ce" type="email" inputmode="email" autocomplete="off"><label for="cp">Papel</label><select id="cp"><option value="colaborador">Colaborador (lança custos)</option><option value="admin">Administrador (vê tudo)</option></select><label>Projetos</label>'+(P.length?P.map(function(p){return '<label class="chk"><input type="checkbox" name="cj" value="'+esc(p.id)+'"> '+esc(p.nome)+'</label>'}).join(""):'<span class="mut">Crie um projeto antes.</span>')+'<p style="margin:14px 0 0"><button class="p" type="submit">Criar convite</button></p></form></div>';
+  var pend=C.filter(function(c){return!c.usado});
+  h+='<h2>Convites pendentes</h2><div class="card">'+(pend.length?pend.map(function(c){return '<div class="li"><div><b>'+esc(c.email)+'</b><small>'+esc(c.papel)+'</small><div class="row" style="margin-top:8px"><button class="s" data-w="'+esc(c.email)+'">WhatsApp</button><button class="s" data-e="'+esc(c.email)+'">E-mail</button><button class="d" data-d="'+esc(c.email)+'">Cancelar</button></div></div></div>'}).join(""):'<span class="mut">Nenhum convite pendente.</span>')+'</div>';
+  h+='<h2>Pessoas com acesso</h2><div class="card">'+U.map(function(u){return '<div class="li"><div><b>'+esc(u.nome||u.email)+'</b><small>'+esc(u.email)+" · "+esc(u.papel)+'</small></div>'+(u.id!==eu.id?'<button class="d" data-r="'+esc(u.id)+'">Remover</button>':"")+'</div>'}).join("")+'</div>';
+  $("c").innerHTML=h;
+  var link=location.origin+location.pathname;
+  function texto(em){return "Olá! Você foi convidado para o painel da equipe da Brasplant Mudas. 1) Abra "+link+" 2) Toque em \"Recebi um convite: criar conta\" 3) Use este e-mail: "+em+" 4) Confirme o e-mail pelo link que chegar e entre."}
+  [].forEach.call(document.querySelectorAll("[data-w]"),function(b){b.onclick=function(){window.open("https://wa.me/?text="+encodeURIComponent(texto(b.getAttribute("data-w"))),"_blank")}});
+  [].forEach.call(document.querySelectorAll("[data-e]"),function(b){b.onclick=function(){location.href="mailto:"+b.getAttribute("data-e")+"?subject="+encodeURIComponent("Convite – painel da equipe Brasplant")+"&body="+encodeURIComponent(texto(b.getAttribute("data-e")))}});
+  [].forEach.call(document.querySelectorAll("[data-d]"),function(b){b.onclick=function(){sb.from("convites").delete().eq("email",b.getAttribute("data-d")).then(function(){telaEquipe()})}});
+  [].forEach.call(document.querySelectorAll("[data-r]"),function(b){b.onclick=function(){if(b.getAttribute("data-c")!=="1"){b.setAttribute("data-c","1");b.textContent="Confirmar?";return}sb.from("perfis").delete().eq("id",b.getAttribute("data-r")).then(function(r){if(r.error){msg("m",erroMsg(r.error));return}telaEquipe()})}});
+  $("fc").onsubmit=function(ev){ev.preventDefault();var em=$("ce").value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){msg("m2","Digite um e-mail válido.");return}
+   var ids=[].map.call(document.querySelectorAll("[name=cj]:checked"),function(c){return c.value});
+   sb.from("convites").insert({email:em,papel:$("cp").value,projetos:ids}).then(function(r){if(r.error){msg("m2",/duplicate|unique/i.test(r.error.message)?"Este e-mail já tem convite.":erroMsg(r.error));return}telaEquipe()})}
+ })
+}
+
+function render(){if(recup)return telaNovaSenha();if(!eu)return telaLogin();if(!perfil)return shell('<h1>Sem acesso</h1><div class="card"><p>Este e-mail ('+esc(eu.email)+') não tem convite para o painel.</p><p class="mut">Peça ao administrador para criar o convite e entre de novo.</p></div>');
+ if(view.t==="proj")return telaProj();if(view.t==="equipe"&&adm())return telaEquipe();view={t:"home"};telaHome()}
+function iniciar(){sb.auth.getSession().then(function(r){eu=r.data&&r.data.session?r.data.session.user:null;perfil=null;if(!eu)return render();carregarPerfil().then(render)})}
+
+if(!window.supabase||typeof SUPABASE_URL==="undefined"||!SUPABASE_URL||!SUPABASE_KEY){
+ app.innerHTML=head()+'<main><h1>Painel em configuração</h1><div class="card"><p>O painel da equipe ainda não foi ligado ao banco de dados.</p><p class="mut">Falta preencher o arquivo equipe-config.js com os dados do Supabase.</p></div></main>';return}
+sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+sb.auth.onAuthStateChange(function(ev,ses){if(ev==="PASSWORD_RECOVERY"){recup=true;return telaNovaSenha()}if(ev==="SIGNED_OUT"){view={t:"home"};eu=null;perfil=null;if(!recup)render();return}if(ev==="SIGNED_IN"&&!recup&&!(eu&&ses&&ses.user&&ses.user.id===eu.id))iniciar()});
+iniciar();
+})();
+</script></body></html>

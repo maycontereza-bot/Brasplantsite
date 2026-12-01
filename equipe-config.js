@@ -1,0 +1,4 @@
+// Preencha com os dados do seu projeto no Supabase (Project Settings > API).
+// A chave "anon public" pode ficar aqui: quem protege os dados é a segurança do banco.
+var SUPABASE_URL = "";
+var SUPABASE_KEY = "";
