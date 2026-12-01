@@ -124,6 +124,11 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 .leaflet-tooltip.cl{background:#ffffffe6;border:0;box-shadow:0 1px 4px #0003;border-radius:6px;padding:2px 7px;font:700 12px Inter,system-ui,sans-serif;color:#10241a}.leaflet-tooltip.cl:before{display:none}
 .kmp{display:inline-block;background:#fff;border:2px solid;border-radius:99px;padding:1px 8px;font:800 12px/16px Inter,system-ui,sans-serif;white-space:nowrap;box-shadow:0 1px 4px #0003;transform:translateX(calc(35px - 50%))}
 .kmc{font-size:14px;font-weight:700;color:var(--g);margin-top:8px}.kmc:empty{display:none}
+.gz{display:flex;align-items:center;gap:14px;max-width:760px;margin:0 0 18px;padding:16px 18px;background:#1f5a30;color:#fff;border-radius:14px;text-decoration:none;box-shadow:0 6px 20px #1f5a3040}
+.gz .gzi{flex:none;width:52px;height:52px;border-radius:50%;background:#8fd49b;color:#10241a;display:flex;align-items:center;justify-content:center;font:800 24px Archivo,Arial,sans-serif}
+.gz>span:nth-child(2){flex:1;display:flex;flex-direction:column;line-height:1.25}.gz small{font-size:13px;opacity:.85}.gz b{font:800 24px Archivo,Arial,sans-serif}.gz em{font-style:normal;font-weight:700;color:#8fd49b;font-size:16px}
+.gz .gzb{flex:none;background:#25d366;color:#0b2b14;font-weight:800;border-radius:99px;padding:10px 16px;font-size:15px}@media(max-width:420px){.gz .gzb{display:none}}
+.gz:focus-visible{outline:3px solid #8fd49b;outline-offset:3px}
 .dist{background:var(--surf);border:1px solid var(--bd);border-radius:12px;padding:6px 18px 4px;margin:0 0 24px}.dist:empty{display:none}.dist h3{font-size:18px;margin:12px 0 6px}
 .dr{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px solid var(--bd);font-size:15px}.dr b{font:800 17px Archivo,Arial,sans-serif;color:var(--g);white-space:nowrap}.dn{font-size:13px;color:var(--mut);margin:6px 0 10px}
 #mapa{background:#e9eee6}
@@ -184,7 +189,8 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 
 <section id="noticias"><div class="w"><h2>Notícias do setor</h2><p class="sub">Resumo diário do que está acontecendo no setor sucroenergético, com link para a matéria completa na fonte.</p><p class="nd" id="nwd"></p><div class="nws" id="nws"><p>Carregando notícias…</p></div></div></section>
 <script>(function(){var b=document.getElementById("nws"),d=document.getElementById("nwd");function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}fetch("noticias.json?"+Date.now()).then(function(r){return r.json()}).then(function(j){var it=(j.itens||[]).filter(function(x){return/^https?:\/\//.test(x.link||"")});if(!it.length){b.innerHTML="<p>Nenhuma notícia publicada ainda.</p>";return}if(j.atualizado)d.textContent="Atualizado em "+j.atualizado;b.innerHTML=it.map(function(x){return'<article><span class="nf">'+esc(x.fonte)+'</span><h3>'+esc(x.titulo)+'</h3><p>'+esc(x.resumo)+'</p><a href="'+esc(x.link)+'" target="_blank" rel="noopener">Ler na fonte →</a></article>'}).join("")}).catch(function(){b.innerHTML="<p>Não foi possível carregar as notícias agora.</p>"})})();</script>
-<section id="cotacao"><div class="w"><h2>Peça sua cotação</h2><p class="sub">Preencha e envie. O WhatsApp abre com a mensagem pronta para a nossa equipe.</p>
+<section id="cotacao"><div class="w"><h2>Peça sua cotação</h2><p class="sub">Preencha e envie. O WhatsApp abre com a mensagem pronta para o Gonzaga, responsável pelas cotações.</p>
+<a class="gz" id="gz" href="#" target="_blank" rel="noopener"><span class="gzi" aria-hidden="true">G</span><span><small>Cotações · fale direto com</small><b>Gonzaga</b><em>+55 (19) 99946-7080</em></span><span class="gzb">WhatsApp</span></a>
 <form id="f">
 <div><label for="n">Seu nome</label><input id="n" required autocomplete="name"></div>
 <div><label for="c">Cidade / UF</label><input id="c" required></div>
@@ -194,7 +200,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 <div class="f"><button class="btn" type="submit" style="width:100%">Enviar pelo WhatsApp</button></div>
 </form></div></section>
 
-<footer><div class="w"><p class="fl"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 36C32 21 41 12 55 10C56 25 47 35 32 36Z" fill="#8fd49b"/><path d="M32 42C32 31 25 25 13 25C12 36 20 42 32 42Z" fill="#4fae63"/><rect x="30" y="34" width="4" height="22" rx="2" fill="#fff"/><path d="M12 58h40" stroke="#e0734a" stroke-width="3.5" stroke-linecap="round"/></svg><b>Brasplant Mudas</b></p><p> Rod. Gov. Dr. Adhemar Pereira de Barros, km 163 · Mogi Mirim – SP · CEP 13806-270</p><p>Atendimento em todo o Brasil</p><p>WhatsApp: <a id="fw" href="#">(19) 99975-2647</a></p><p>© 2026 Brasplant Mudas</p></div></footer>
+<footer><div class="w"><p class="fl"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 36C32 21 41 12 55 10C56 25 47 35 32 36Z" fill="#8fd49b"/><path d="M32 42C32 31 25 25 13 25C12 36 20 42 32 42Z" fill="#4fae63"/><rect x="30" y="34" width="4" height="22" rx="2" fill="#fff"/><path d="M12 58h40" stroke="#e0734a" stroke-width="3.5" stroke-linecap="round"/></svg><b>Brasplant Mudas</b></p><p> Rod. Gov. Dr. Adhemar Pereira de Barros, km 163 · Mogi Mirim – SP · CEP 13806-270</p><p>Atendimento em todo o Brasil</p><p><b style="color:#fff">Cotações – Gonzaga:</b> <a id="fw" href="#">(19) 99946-7080</a><br>WhatsApp da empresa: <a id="fw2" href="#">(19) 99975-2647</a></p><p>© 2026 Brasplant Mudas</p></div></footer>
 <div class="fab" id="fab"><div class="fm" id="fm" hidden><a class="wa" id="wa" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a><button type="button" id="fa2">Assistente virtual</button></div><button type="button" class="fb" id="fb" aria-expanded="false" aria-controls="fm">Fale conosco</button></div>
 <script>(function(){var b=document.getElementById("fb"),m=document.getElementById("fm");function c(){m.hidden=true;b.setAttribute("aria-expanded","false");b.textContent="Fale conosco"}b.onclick=function(){var o=m.hidden;m.hidden=!o;b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"Fechar":"Fale conosco"};document.getElementById("fa2").onclick=function(){c();document.getElementById("ab").click()};document.getElementById("wa").addEventListener("click",c);document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden){c();b.focus()}})})();</script>
 <button class="ab" id="ab" type="button" aria-controls="as" aria-expanded="false">Assistente virtual</button>
@@ -209,7 +215,8 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 <script src="variedades.js"></script><script src="estoque.js"></script>
 <script>
 // ====== EDITE AQUI ======
-var WHATS="5519999752647"; // DDI + DDD + número, só dígitos
+var WHATS="5519999467080"; // Gonzaga (cotações) — recebe todas as mensagens do site. DDI + DDD + número, só dígitos
+var WHATS_EMPRESA="5519999752647"; // WhatsApp da empresa
 // a: ambientes (f=favorável, m=intermediário, r=restritivo) | e: época de colheita (i=início, m=meio, f=fim). Vazio = consulte a equipe.
 var VARIEDADES=VAR.map(function(x){return x.n});
 var SH=[["Centro-Sul (2022/23)","RB867515 11,8% · RB966928 10,8% · CTC4 10,1%"],["São Paulo (2022/23)","CTC4 11,2% · RB975242 9,5% · CTC9001 5,3%"],["Alagoas (2021/22)","RB92579 51,6%"],["Rio Grande do Norte (2021/22)","RB92579 47,8%"]];
@@ -322,7 +329,7 @@ var pmR=new Date(PM_REF).getTime();
 function pmTick(){var n=Date.now(),v=PM_BASE;if(PM_SHEET)v+=PM_DIA*(n-pmR)/864e5;else FRENTES.forEach(function(f){var e=frFim(f),u=e?Math.min(n,e):n;if(u>pmR)v+=frRate(f)*(u-pmR)/864e5});document.getElementById("pt").textContent=Math.floor(v).toLocaleString("pt-BR")}
 document.getElementById("pdia").textContent=PM_DIA.toLocaleString("pt-BR");pmTick();setInterval(pmTick,1000);
 var hi="Olá! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.";
-document.getElementById("wa").href=link(hi);document.getElementById("fw").href=link(hi);
+document.getElementById("wa").href=link(hi);document.getElementById("fw").href=link(hi);document.getElementById("gz").href=link("Olá, Gonzaga! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.");document.getElementById("fw2").href="https://wa.me/"+WHATS_EMPRESA+"?text="+encodeURIComponent(hi);
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
 var g=function(i){return document.getElementById(i).value.trim()};
 var t="Olá! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.\n\nNome: "+g("n")+"\nCidade/UF: "+g("c")+"\nPreciso de: "+g("s")+"\nVariedade: "+g("v")+(g("a")?"\nÁrea: "+g("a")+" ha":"")+(g("d")?"\nÉpoca do plantio: "+g("d"):"")+(g("m")?"\nObs.: "+g("m"):"");

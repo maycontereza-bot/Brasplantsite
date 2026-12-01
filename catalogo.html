@@ -112,7 +112,8 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 <p class="cnt" id="cnt" aria-live="polite"></p><ul class="vars" id="vars"></ul>
 <p style="margin-top:28px"><a class="btn" href="index.html#cotacao">Pedir cotação</a></p></div><div id="dv" hidden></div></div></main>
 <script src="variedades.js"></script>
-<script>var WHATS="5519999752647";function link(t){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(t)}
+<script>var WHATS="5519999467080"; // Gonzaga (cotações)
+function link(t){return "https://wa.me/"+WHATS+"?text="+encodeURIComponent(t)}
 function norm(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f\s]/g,"")}
 function inst(n){return /^RB/.test(n)?"r":/^IAC/.test(n)?"i":"c"}
 function mk(x){if(!x.a.length&&!x.e.length)return"";function row(t,L,v,k){return"<div>"+t+" "+L.map(function(l,j){return"<i"+(v.indexOf(k[j])>-1?" class=on":"")+">"+l+"</i>"}).join("")+"</div>"}return'<div class="mk">'+(x.a.length?row("Ambiente",["A/B","C","D/E"],x.a,["f","m","r"]):"")+(x.e.length?row("Colheita",["Início","Meio","Fim"],x.e,["i","m","f"]):"")+"</div>"}
