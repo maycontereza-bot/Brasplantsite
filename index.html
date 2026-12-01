@@ -115,7 +115,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-#mapa{height:420px;border-radius:12px;border:1px solid var(--bd);margin:0 0 10px;background:#dfe7d8;z-index:1}@media(max-width:620px){#mapa{height:360px}}
+#mapa,.mp{height:420px;border-radius:12px;border:1px solid var(--bd);margin:0 0 10px;background:#dfe7d8;z-index:1}@media(max-width:620px){#mapa,.mp{height:360px}}#mapa2{height:480px}@media(max-width:620px){#mapa2{height:400px}}.mk.pt{width:18px;height:18px;background:#1f5a30;border-width:2px}
 .mk{display:flex;align-items:center;justify-content:center;border-radius:50%;font:800 15px Archivo,Arial,sans-serif;color:#fff;border:3px solid #fff;box-shadow:0 2px 8px #0006}
 .mk.on{width:34px;height:34px;background:#1f5a30;position:relative}.mk.on:after{content:"";position:absolute;inset:-9px;border-radius:50%;border:3px solid #2fbf55;animation:mkp 1.8s infinite}
 .mk.off{width:26px;height:26px;background:#7d8a7a;font-size:13px}.mk.vv{width:30px;height:30px;background:#a8421f;font-size:14px}.mk.go{width:28px;height:28px;background:#fff;border-color:#a8421f;color:#a8421f;font-size:14px}
@@ -127,7 +127,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 <body>
 <header><div class="w"><a class="logo" href="#" aria-label="Brasplant Mudas, início"><svg class="lm" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 36C32 21 41 12 55 10C56 25 47 35 32 36Z" fill="#8fd49b"/><path d="M32 42C32 31 25 25 13 25C12 36 20 42 32 42Z" fill="#4fae63"/><rect x="30" y="34" width="4" height="22" rx="2" fill="#fff"/><path d="M12 58h40" stroke="#e0734a" stroke-width="3.5" stroke-linecap="round"/></svg><span class="lw"><b>Brasplant</b><i>Mudas</i></span></a>
 <nav><button type="button" class="mb" id="mb" aria-expanded="false" aria-controls="mm">Menu</button><a href="#pronta-entrega">Pronta entrega</a><a href="#plantio">Plantio</a><a href="#frentes">Em campo</a><a href="#viveiro">Viveiro</a><a href="catalogo.html">Variedades</a><a href="#videos">Vídeos</a><a href="#noticias">Notícias</a><a class="cta" href="#cotacao">Cotação</a></nav></div><div class="pm"><div class="w"><span class="pl">Plantômetro</span><b id="pt">4.300.000</b><span class="ps">mudas comercializadas e plantadas em 2026</span><span class="pd">+<span id="pdia">14.900</span> por dia</span></div></div>
-<div id="mm" role="navigation" aria-label="Seções do site"><a href="#pronta-entrega">Pronta entrega</a><a href="#plantio">Serviço de plantio</a><a href="#frentes">Plantio em andamento</a><a href="#parceiras">Usinas parceiras</a><a href="catalogo.html">Variedades</a><a href="#videos">Vídeos</a><a href="#noticias">Notícias do setor</a><a href="#cotacao">Pedir cotação</a></div></header>
+<div id="mm" role="navigation" aria-label="Seções do site"><a href="#pronta-entrega">Pronta entrega</a><a href="#plantio">Serviço de plantio</a><a href="#frentes">Plantio em andamento</a><a href="#alcance">Nosso alcance</a><a href="#parceiras">Usinas parceiras</a><a href="catalogo.html">Variedades</a><a href="#videos">Vídeos</a><a href="#noticias">Notícias do setor</a><a href="#cotacao">Pedir cotação</a></div></header>
 <script>(function(){var b=document.getElementById("mb"),m=document.getElementById("mm");function c(){m.classList.remove("on");b.setAttribute("aria-expanded","false");b.textContent="Menu"}b.onclick=function(){var o=m.classList.toggle("on");b.setAttribute("aria-expanded",o?"true":"false");b.textContent=o?"Fechar":"Menu"};m.addEventListener("click",function(e){if(e.target.tagName==="A")c()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("on")){c();b.focus()}})})();</script>
 
 <div class="hero"><img data-i="viveiro" alt="Viveiro da Brasplant Mudas e plantio mecanizado no campo">
@@ -146,6 +146,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 <section id="frentes"><div class="w"><h2>Plantio em andamento</h2><p class="sub" id="fup"></p><div id="mapa" role="region" aria-label="Mapa do Brasil com as frentes de plantio"></div><div class="lgd"><span><i style="background:#1f5a30"></i>Plantando agora</span><span><i style="background:#fff;border:2px solid #a8421f"></i>Máquina a caminho</span><span><i style="background:#7d8a7a"></i>Finalizado</span><span><i style="background:#a8421f"></i>Nosso viveiro</span></div><div class="fr" id="fr"></div></div></section>
+<section id="alcance"><div class="w"><h2>Nosso alcance</h2><p class="sub" id="aup">Estados e regiões onde a Brasplant já entregou mudas e fez plantio. Toque nos pontos para ver os detalhes.</p><div id="mapa2" class="mp" role="region" aria-label="Mapa do Brasil com os estados atendidos pela Brasplant"></div><div class="lgd"><span><i style="background:#4fae63"></i>Estados atendidos</span><span><i style="background:#1f5a30"></i>Onde já trabalhamos</span><span><i style="background:#a8421f"></i>Nosso viveiro</span></div></div></section>
 <section id="parceiras" class="dark"><div class="w"><h2>Usinas parceiras</h2><p class="sub">Usinas que compram nossas mudas e contratam o nosso serviço de plantio.</p><div class="par"><div>Usina Cedro</div><div>Usina Ester</div><div>DVPA Paracatu</div><div>Abengoa Bioenergia</div></div></div></section>
 <section id="afiliados"><div class="w"><h2>Afiliados</h2><p class="sub">Somos afiliados às principais instituições de melhoramento genético da cana-de-açúcar.</p><div class="afi"><div><b>CTC</b><span>Centro de Tecnologia Canavieira</span></div><div><b>RIDESA</b><span>Rede Interuniversitária para o Desenvolvimento do Setor Sucroenergético</span></div><div><b>IAC</b><span>Instituto Agronômico de Campinas</span></div></div></div></section>
 <section id="viveiro"><div class="w two">
@@ -222,7 +223,7 @@ var lb=document.getElementById("lb");
 document.querySelectorAll("#gal img").forEach(function(e){e.addEventListener("click",function(){lb.firstChild.src=e.src;lb.className="on"})});
 lb.addEventListener("click",function(){lb.className=""});
 // ====== FRENTES DE PLANTIO (editar: [usina, cidade, UF, nº de plantadoras, data de finalização "DD/MM/AAAA" ou vazio se em andamento]) ======
-var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747],"Castilho":[-20.8722,-51.4878],"Mogi Mirim":[-22.4317,-46.9575]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","Plantadora a caminho da Usina Viralcool – Castilho/SP","Castilho","Usina Viralcool","SP"]];var FR_DATA="30/11/2026";
+var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747],"Castilho":[-20.8722,-51.4878],"Cosmópolis":[-22.6458,-47.1961],"Chapadão do Céu":[-18.4073,-52.5489],"Mogi Mirim":[-22.4317,-46.9575]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","Plantadora a caminho da Usina Viralcool – Castilho/SP","Castilho","Usina Viralcool","SP"]];var FR_DATA="30/11/2026";
 function frFim(f){if(!f[4])return 0;var d=f[4].split("/");return new Date(d[2]+"-"+d[1]+"-"+d[0]+"T23:59:59-04:00").getTime()}
 function frAtiva(f){return !f[4]}
 function renderFrentes(){var t=0,na=0;FRENTES.forEach(function(f){if(frAtiva(f)){t+=f[3];na++}});var pf=document.getElementById("pf");if(pf)pf.textContent=t;
@@ -246,6 +247,24 @@ pin(k,"off","✓",26,"<b>"+f[0]+"</b><br>"+f[1]+" – "+f[2]+"<br>Plantio conclu
 var d=COORD[f[6]];if(k&&d){L.polyline([k,d],{color:"#a8421f",weight:3,dashArray:"6 8"}).addTo(MCAM);pin(d,"go","→",28,"<b>"+(f[7]||f[6])+"</b><br>"+f[6]+(f[8]?" – "+f[8]:"")+"<br>"+f[3]+(f[3]>1?" plantadoras a caminho":" plantadora a caminho"))}});
 if(pts.length)MAPA.fitBounds(pts,{padding:[40,40],maxZoom:7})}
 window.addEventListener("load",mapa);
+// ====== NOSSO ALCANCE (editar: [nome do cliente/usina, cidade, UF]) ======
+// Cidade nova? Coloque as coordenadas em COORD. Os estados são pintados automaticamente.
+var ALCANCE=[["Usina DVPA","Paracatu","MG"],["Usina Cedro","Paranaíba","MS"],["Usina Viralcool","Castilho","SP"],["Usina Ester","Cosmópolis","SP"],["Chapadão do Céu","Chapadão do Céu","GO"],["Maranhão","","MA"]]; // cidade vazia = só pinta o estado
+var UFC={RO:11,AC:12,AM:13,RR:14,PA:15,AP:16,TO:17,MA:21,PI:22,CE:23,RN:24,PB:25,PE:26,AL:27,SE:28,BA:29,MG:31,ES:32,RJ:33,SP:35,PR:41,SC:42,RS:43,MS:50,MT:51,GO:52,DF:53};
+function alcance(){var el=document.getElementById("mapa2");if(!el)return;if(!window.L){document.getElementById("alcance").remove();return}
+var ufs={};ALCANCE.forEach(function(a){ufs[a[2]]=1});ufs[VIVEIRO[1]]=1;var lu=Object.keys(ufs);
+document.getElementById("aup").textContent="Já atendemos clientes em "+lu.length+" estados ("+lu.sort().join(", ")+"). Toque nos pontos para ver os detalhes.";
+var m=L.map(el,{scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,zoomSnap:.5});
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:10,subdomains:"abcd",attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a> · Malha: IBGE'}).addTo(m);
+m.fitBounds([[5.3,-74],[-33.8,-34.8]]);
+var on={};lu.forEach(function(u){if(UFC[u])on[UFC[u]]=u});
+fetch("https://servicodados.ibge.gov.br/api/v3/malhas/paises/BR?formato=application/vnd.geo+json&qualidade=minima&intrarregiao=UF").then(function(r){return r.json()}).then(function(g){
+L.geoJSON(g,{style:function(f){var a=on[+f.properties.codarea];return a?{color:"#1f5a30",weight:1.5,fillColor:"#4fae63",fillOpacity:.55}:{color:"#9aa597",weight:.8,fillColor:"#ffffff",fillOpacity:.15}},
+onEachFeature:function(f,ly){var a=on[+f.properties.codarea];if(a){var n=ALCANCE.filter(function(x){return x[2]===a});ly.bindPopup("<b>"+a+"</b><br>"+(n.length?n.map(function(x){return (x[0]===x[1]||!x[1])?x[0]:x[0]+" ("+x[1]+")"}).join("<br>"):"")+(a===VIVEIRO[1]?(n.length?"<br>":"")+"Viveiro em "+VIVEIRO[0]:""))}}}).addTo(m).bringToBack()}).catch(function(){});
+function ic(c,t,z){return L.divIcon({className:"",html:'<div class="mk '+c+'">'+t+'</div>',iconSize:[z,z],iconAnchor:[z/2,z/2],popupAnchor:[0,-z/2]})}
+var k=COORD[VIVEIRO[0]];if(k)L.marker(k,{icon:ic("vv","⌂",30),zIndexOffset:500,title:"Viveiro Brasplant"}).bindPopup("<b>Viveiro Brasplant</b><br>"+VIVEIRO[0]+" – "+VIVEIRO[1]).addTo(m);
+ALCANCE.forEach(function(a){var c=COORD[a[1]];if(c)L.marker(c,{icon:ic("pt","",18),title:a[0]}).bindPopup("<b>"+a[0]+"</b><br>"+a[1]+" – "+a[2]).addTo(m)})}
+window.addEventListener("load",alcance);
 // ====== PLANILHA (opcional) ======
 // Cole aqui o link CSV publicado do Google Sheets (Arquivo > Compartilhar > Publicar na web > CSV).
 // Planilha 1 (uma linha): total_mudas, data_ref (AAAA-MM-DDTHH:MM:SS-03:00), mudas_por_dia
