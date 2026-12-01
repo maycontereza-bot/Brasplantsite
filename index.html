@@ -217,6 +217,8 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 // ====== EDITE AQUI ======
 var WHATS="5519999467080"; // Gonzaga (cotações) — recebe todas as mensagens do site. DDI + DDD + número, só dígitos
 var WHATS_EMPRESA="5519999752647"; // WhatsApp da empresa
+var EMAIL_COPIA="maycontereza@gmail.com"; // recebe uma cópia de cada cotação (FormSubmit; ativar no 1º e-mail)
+function copiaEmail(assunto,texto,nome){try{fetch("https://formsubmit.co/ajax/"+EMAIL_COPIA,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:assunto,_template:"box",_captcha:"false",Nome:nome||"",Mensagem:texto,Enviado:new Date().toLocaleString("pt-BR")})}).catch(function(){})}catch(e){}}
 // a: ambientes (f=favorável, m=intermediário, r=restritivo) | e: época de colheita (i=início, m=meio, f=fim). Vazio = consulte a equipe.
 var VARIEDADES=VAR.map(function(x){return x.n});
 var SH=[["Centro-Sul (2022/23)","RB867515 11,8% · RB966928 10,8% · CTC4 10,1%"],["São Paulo (2022/23)","CTC4 11,2% · RB975242 9,5% · CTC9001 5,3%"],["Alagoas (2021/22)","RB92579 51,6%"],["Rio Grande do Norte (2021/22)","RB92579 47,8%"]];
@@ -333,7 +335,7 @@ document.getElementById("wa").href=link(hi);document.getElementById("fw").href=l
 document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();
 var g=function(i){return document.getElementById(i).value.trim()};
 var t="Olá! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.\n\nNome: "+g("n")+"\nCidade/UF: "+g("c")+"\nPreciso de: "+g("s")+"\nVariedade: "+g("v")+(g("a")?"\nÁrea: "+g("a")+" ha":"")+(g("d")?"\nÉpoca do plantio: "+g("d"):"")+(g("m")?"\nObs.: "+g("m"):"");
-window.open(link(t),"_blank")});
+copiaEmail("Nova cotação pelo site – "+g("n"),t,g("n"));window.open(link(t),"_blank")});
 </script>
 <script>
 // ====== ASSISTENTE VIRTUAL ======
@@ -376,7 +378,7 @@ bot("Encontrei "+L.length+" variedade"+(L.length>1?"s":"")+" para "+esc(S.crit)+
 chips([["Cotar essas variedades",function(){quote("Mudas",S.sug.join(", "))}],["Voltar ao menu",menu]])}
 function quote(t,v){S.d={t:t,v:v||""};S.l=["n","c","a","d"];if(t==="Mudas"&&!v)S.l.push("v");S.i=0;nxt()}
 function nxt(){if(S.i>=S.l.length){fin();return}S.step=S.l[S.i];bot(QT[S.step]);chips(S.step==="v"?[["Ainda não sei",function(){S.d.v="";S.i++;nxt()}]]:[])}
-function fin(){S.step="";var d=S.d,ar=/^[\d.,\s]+$/.test(d.a)?d.a.trim()+" ha":d.a;
+function fin(){S.step="";var d=S.d,ar=/^[\d.,\s]+$/.test(d.a)?d.a.trim()+" ha":d.a;copiaEmail("Nova cotação pela assistente – "+d.n,"Preciso de: "+d.t+"\nNome: "+d.n+"\nCidade/UF: "+d.c+"\nÁrea: "+ar+"\nÉpoca do plantio: "+d.d+(d.v?"\nVariedade: "+d.v:"")+(S.crit?"\nPerfil da área: "+S.crit:""),d.n);
 bot("Resumo do seu pedido:<br>• "+esc(d.t)+"<br>• "+esc(d.n)+" – "+esc(d.c)+"<br>• Área: "+esc(ar)+"<br>• Plantio: "+esc(d.d)+(d.v?"<br>• Variedade: "+esc(d.v):""));
 wa("Olá! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.\n\nPreciso de: "+d.t+"\nNome: "+d.n+"\nCidade/UF: "+d.c+"\nÁrea: "+ar+"\nÉpoca do plantio: "+d.d+(d.v?"\nVariedade: "+d.v:"")+(S.crit?"\nPerfil da área: "+S.crit:""))}
 function send(){var t=I.value.trim();if(!t)return;I.value="";me(t);
