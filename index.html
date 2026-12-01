@@ -223,7 +223,7 @@ var lb=document.getElementById("lb");
 document.querySelectorAll("#gal img").forEach(function(e){e.addEventListener("click",function(){lb.firstChild.src=e.src;lb.className="on"})});
 lb.addEventListener("click",function(){lb.className=""});
 // ====== FRENTES DE PLANTIO (editar: [usina, cidade, UF, nº de plantadoras, data de finalização "DD/MM/AAAA" ou vazio se em andamento]) ======
-var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747],"Castilho":[-20.8722,-51.4878],"Cosmópolis":[-22.6458,-47.1961],"Chapadão do Céu":[-18.4073,-52.5489],"Mogi Mirim":[-22.4317,-46.9575]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","Plantadora a caminho da Usina Viralcool – Castilho/SP","Castilho","Usina Viralcool","SP"]];var FR_DATA="30/11/2026";
+var COORD={"Paranaíba":[-19.6746,-51.1909],"Paracatu":[-17.2222,-46.8747],"Castilho":[-20.8722,-51.4878],"Cosmópolis":[-22.6458,-47.1961],"Chapadão do Céu":[-18.4073,-52.5489],"Perolândia":[-17.5258,-52.065],"Alto Taquari":[-17.8241,-53.2792],"Mirante do Paranapanema":[-22.2904,-51.9064],"Costa Rica":[-18.5432,-53.1287],"Rio Brilhante":[-21.8019,-54.5464],"Mineiros":[-17.5654,-52.5537],"Caçu":[-18.5594,-51.1328],"Nova Alvorada do Sul":[-21.4657,-54.3825],"Mogi Mirim":[-22.4317,-46.9575]};var FRENTES=[["Usina DVPA","Paracatu","MG",3],["Usina Cedro","Paranaíba","MS",1,"30/11/2026","Plantadora a caminho da Usina Viralcool – Castilho/SP","Castilho","Usina Viralcool","SP"]];var FR_DATA="30/11/2026";
 function frFim(f){if(!f[4])return 0;var d=f[4].split("/");return new Date(d[2]+"-"+d[1]+"-"+d[0]+"T23:59:59-04:00").getTime()}
 function frAtiva(f){return !f[4]}
 function renderFrentes(){var t=0,na=0;FRENTES.forEach(function(f){if(frAtiva(f)){t+=f[3];na++}});var pf=document.getElementById("pf");if(pf)pf.textContent=t;
@@ -249,7 +249,8 @@ if(pts.length)MAPA.fitBounds(pts,{padding:[40,40],maxZoom:7})}
 window.addEventListener("load",mapa);
 // ====== NOSSO ALCANCE (editar: [nome do cliente/usina, cidade, UF]) ======
 // Cidade nova? Coloque as coordenadas em COORD. Os estados são pintados automaticamente.
-var ALCANCE=[["Usina DVPA","Paracatu","MG"],["Usina Cedro","Paranaíba","MS"],["Usina Viralcool","Castilho","SP"],["Usina Ester","Cosmópolis","SP"],["Chapadão do Céu","Chapadão do Céu","GO"],["Maranhão","","MA"]]; // cidade vazia = só pinta o estado
+var ALCANCE=[["Usina DVPA","Paracatu","MG"],["Usina Cedro","Paranaíba","MS"],["Usina Viralcool","Castilho","SP"],["Usina Ester","Cosmópolis","SP"],["Chapadão do Céu","Chapadão do Céu","GO"],["Maranhão","","MA"],
+["Atvos – Água Emendada","Perolândia","GO"],["Atvos – Morro Vermelho","Mineiros","GO"],["Atvos – Rio Claro","Caçu","GO"],["Atvos – Alto Taquari","Alto Taquari","MT"],["Atvos – Costa Rica","Costa Rica","MS"],["Atvos – Eldorado","Rio Brilhante","MS"],["Atvos – Santa Luzia","Nova Alvorada do Sul","MS"],["Atvos – Conquista do Pontal","Mirante do Paranapanema","SP"]]; // cidade vazia = só pinta o estado
 var UFC={RO:11,AC:12,AM:13,RR:14,PA:15,AP:16,TO:17,MA:21,PI:22,CE:23,RN:24,PB:25,PE:26,AL:27,SE:28,BA:29,MG:31,ES:32,RJ:33,SP:35,PR:41,SC:42,RS:43,MS:50,MT:51,GO:52,DF:53};
 function alcance(){var el=document.getElementById("mapa2");if(!el)return;if(!window.L){document.getElementById("alcance").remove();return}
 var ufs={};ALCANCE.forEach(function(a){ufs[a[2]]=1});ufs[VIVEIRO[1]]=1;var lu=Object.keys(ufs);
