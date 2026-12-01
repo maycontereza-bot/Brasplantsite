@@ -251,7 +251,8 @@ renderFrentes();
 var VIVEIRO=["Mogi Mirim","SP"],MAPA=null,MCAM=null;
 function hv(a,b){var R=6371,r=Math.PI/180,x=Math.sin((b[0]-a[0])*r/2),y=Math.sin((b[1]-a[1])*r/2),h=x*x+Math.cos(a[0]*r)*Math.cos(b[0]*r)*y*y;return 2*R*Math.asin(Math.sqrt(h))}
 function km(n){return Math.round(n).toLocaleString("pt-BR")+" km"}
-function rota(a,b){return fetch("https://router.project-osrm.org/route/v1/driving/"+a[1]+","+a[0]+";"+b[1]+","+b[0]+"?overview=simplified&geometries=geojson").then(function(r){return r.json()}).then(function(j){var x=j.routes[0];return{km:x.distance/1000,ll:x.geometry.coordinates.map(function(c){return[c[1],c[0]]}),road:true}}).catch(function(){return{km:hv(a,b),ll:[a,b],road:false}})}
+function rota(a,b){var lr={km:hv(a,b),ll:[a,b],road:false};return Promise.race([new Promise(function(ok){setTimeout(function(){ok(lr)},4000)}),rota0(a,b)])}
+function rota0(a,b){return fetch("https://router.project-osrm.org/route/v1/driving/"+a[1]+","+a[0]+";"+b[1]+","+b[0]+"?overview=simplified&geometries=geojson").then(function(r){return r.json()}).then(function(j){var x=j.routes[0];return{km:x.distance/1000,ll:x.geometry.coordinates.map(function(c){return[c[1],c[0]]}),road:true}}).catch(function(){return{km:hv(a,b),ll:[a,b],road:false}})}
 function pAt(ll,p){var d=[0],T=0;for(var i=1;i<ll.length;i++){T+=hv(ll[i-1],ll[i]);d.push(T)}var s=p*T;for(i=1;i<ll.length;i++)if(d[i]>=s){var q=(s-d[i-1])/((d[i]-d[i-1])||1);return[ll[i-1][0]+(ll[i][0]-ll[i-1][0])*q,ll[i-1][1]+(ll[i][1]-ll[i-1][1])*q]}return ll[ll.length-1]}
 function merc(k){return[k[1],-Math.log(Math.tan(Math.PI/4+k[0]*Math.PI/360))*180/Math.PI]}
 function seta(ll,cor){var a=merc(pAt(ll,.86)),b=merc(pAt(ll,.9)),ang=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;
