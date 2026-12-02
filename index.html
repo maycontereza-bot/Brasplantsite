@@ -330,9 +330,11 @@ var HA_DIA=3,ESP_LINHA=1.5,ESP_MUDA={"Usina Cedro":0.6,"Usina DVPA":0.7};
 function frRate(f){return f[3]*HA_DIA*10000/(ESP_LINHA*(ESP_MUDA[f[0]]||0.7))}
 function pmRate(){var t=0;FRENTES.forEach(function(f){if(frAtiva(f))t+=frRate(f)});return Math.round(t)}
 var PM_SHEET=false;
-var PM_BASE=4300000,PM_REF="2026-10-16T12:00:00-03:00",PM_DIA=pmRate(); // total na data de referência e mudas por dia (calculado das frentes)
+var PM_BASE=7300000,PM_REF="2026-12-02T19:08:00-03:00",PM_DIA=pmRate(); // total na data de referência e mudas por dia (calculado das frentes)
 var pmR=new Date(PM_REF).getTime();
-function pmTick(){var n=Date.now(),v=PM_BASE;if(PM_SHEET)v+=PM_DIA*(n-pmR)/864e5;else FRENTES.forEach(function(f){var e=frFim(f),u=e?Math.min(n,e):n;if(u>pmR)v+=frRate(f)*(u-pmR)/864e5});document.getElementById("pt").textContent=Math.floor(v).toLocaleString("pt-BR")}
+var PM_H0=7,PM_H1=17; // o contador só roda das 7h às 17h (horário de Brasília)
+function pmUtil(a,b){if(b<=a)return 0;var D=864e5,H=36e5,o=3*H,t=0,d=Math.floor((a-o)/D);for(;;d++){var s=d*D+o+PM_H0*H,e=d*D+o+PM_H1*H;if(s>=b)break;t+=Math.max(0,Math.min(b,e)-Math.max(a,s))}return t}
+function pmTick(){var n=Date.now(),v=PM_BASE,K=(PM_H1-PM_H0)*36e5;if(PM_SHEET)v+=PM_DIA*pmUtil(pmR,n)/K;else FRENTES.forEach(function(f){var e=frFim(f),u=e?Math.min(n,e):n;if(u>pmR)v+=frRate(f)*pmUtil(pmR,u)/K});document.getElementById("pt").textContent=Math.floor(v).toLocaleString("pt-BR")}
 document.getElementById("pdia").textContent=PM_DIA.toLocaleString("pt-BR");pmTick();setInterval(pmTick,1000);
 var hi="Olá! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.";
 document.getElementById("wa").href=link(hi);document.getElementById("fw").href=link(hi);document.getElementById("gz").href=link("Olá, Gonzaga! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.");document.getElementById("fw2").href="https://wa.me/"+WHATS_EMPRESA+"?text="+encodeURIComponent(hi);
