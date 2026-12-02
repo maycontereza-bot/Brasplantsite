@@ -332,8 +332,8 @@ function pmRate(){var t=0;FRENTES.forEach(function(f){if(frAtiva(f))t+=frRate(f)
 var PM_SHEET=false;
 var PM_BASE=7300000,PM_REF="2026-12-02T19:08:00-03:00",PM_DIA=pmRate(); // total na data de referência e mudas por dia (calculado das frentes)
 var pmR=new Date(PM_REF).getTime();
-var PM_H0=7,PM_H1=17; // o contador só roda das 7h às 17h (horário de Brasília)
-function pmUtil(a,b){if(b<=a)return 0;var D=864e5,H=36e5,o=3*H,t=0,d=Math.floor((a-o)/D);for(;;d++){var s=d*D+o+PM_H0*H,e=d*D+o+PM_H1*H;if(s>=b)break;t+=Math.max(0,Math.min(b,e)-Math.max(a,s))}return t}
+var PM_H0=7,PM_H1=17; // seg-sex 7h-17h, sábado 7h-12h, domingo parado (horário de Brasília)
+function pmUtil(a,b){if(b<=a)return 0;var D=864e5,H=36e5,o=3*H,t=0,d=Math.floor((a-o)/D);for(;;d++){var w=(d+4)%7,h1=w==6?12:PM_H1,s=d*D+o+PM_H0*H,e=w==0?s:d*D+o+h1*H;if(s>=b)break;t+=Math.max(0,Math.min(b,e)-Math.max(a,s))}return t}
 function pmTick(){var n=Date.now(),v=PM_BASE,K=(PM_H1-PM_H0)*36e5;if(PM_SHEET)v+=PM_DIA*pmUtil(pmR,n)/K;else FRENTES.forEach(function(f){var e=frFim(f),u=e?Math.min(n,e):n;if(u>pmR)v+=frRate(f)*pmUtil(pmR,u)/K});document.getElementById("pt").textContent=Math.floor(v).toLocaleString("pt-BR")}
 document.getElementById("pdia").textContent=PM_DIA.toLocaleString("pt-BR");pmTick();setInterval(pmTick,1000);
 var hi="Olá! Vim pelo site da Brasplant Mudas e gostaria de uma cotação.";
