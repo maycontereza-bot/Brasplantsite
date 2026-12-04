@@ -74,7 +74,7 @@ function blocoTot(t){return '<div class="tot"><div><small>Custos</small><b>'+brl
 
 /* ---------- Início ---------- */
 function telaHome(){
- shell('<h1>Projetos</h1><p class="mut">Toque em um projeto para lançar custos e ver os valores.</p><div id="m"></div><div id="tabs"></div><div id="c"><p class="mut">Carregando…</p></div>');
+ shell('<h1>Projetos</h1><p class="mut">Toque em um projeto para lançar o plantio do dia e os custos.</p><div id="m"></div><div id="tabs"></div><div id="c"><p class="mut">Carregando…</p></div>');
  if(adm()){$("tabs").innerHTML='<div class="tabs"><button class="on" disabled>Projetos</button><button id="tEq">Equipe e convites</button></div>';$("tEq").onclick=function(){view={t:"equipe"};render()}}
  Promise.all([sb.from("projetos").select("*").order("nome"),sb.from("lancamentos").select("projeto_id,tipo,valor")]).then(function(r){
   if(r[0].error||r[1].error){$("c").innerHTML="";msg("m",erroMsg(r[0].error||r[1].error));return}
@@ -88,14 +88,46 @@ function telaHome(){
  })
 }
 
+/* ---------- Plantio diário ---------- */
+var ST={plantou:"Plantou",chuva:"Paralisado por chuva",manutencao:"Paralisado por manutenção",outro:"Parado (outro motivo)"};
+function ha(n){return Number(n||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})}
+function podeApagarP(l){return adm()||(l.criado_por===eu.id&&(Date.now()-new Date(l.criado_em).getTime())<86400000)}
+function plantioHTML(PL,N){
+ var tot=0,dias={};PL.forEach(function(l){if(l.status==="plantou"){tot+=Number(l.hectares);dias[l.data]=1}});
+ var h='<div class="tot" style="margin-top:12px"><div><small>Hectares plantados</small><b>'+ha(tot)+' ha</b></div><div><small>Dias de plantio</small><b>'+Object.keys(dias).length+'</b></div></div>';
+ h+='<h2>Plantio do dia</h2><div class="card"><div id="m3"></div><form id="fp" novalidate><div class="row"><div><label for="pd">Data</label><input id="pd" type="date" value="'+hoje()+'"></div><div><label for="ps">Situação</label><select id="ps"><option value="plantou">Plantou</option><option value="chuva">Paralisado por chuva</option><option value="manutencao">Paralisado por manutenção</option><option value="outro">Parado (outro motivo)</option></select></div></div>'
+  +'<div id="pc">'
+  +'<div class="row"><div><label for="pfz">Fazenda</label><input id="pfz" placeholder="Ex.: Santo Aurélio"></div><div><label for="ptl">Talhão</label><input id="ptl" placeholder="Ex.: 12"></div></div>'
+  +'<div class="row"><div><label for="pv">Variedade</label><input id="pv" placeholder="Ex.: RB127825"></div><div><label for="ph">Hectares plantados</label><input id="ph" inputmode="decimal" placeholder="0,0"></div></div>'
+  +'<label for="pe">Equipe ou máquina</label><input id="pe" placeholder="Ex.: Trator 64087">'
+  +'<div class="row"><div><label for="phi">Horímetro inicial (opcional)</label><input id="phi" inputmode="decimal"></div><div><label for="phf">Horímetro final (opcional)</label><input id="phf" inputmode="decimal"></div></div></div>'
+  +'<label for="po">Observação (opcional)</label><input id="po" placeholder="Ex.: choveu depois das 14h">'
+  +'<p style="margin:14px 0 0"><button class="p" type="submit" style="width:100%">Lançar plantio</button></p></form></div>';
+ h+='<h2>Plantios lançados</h2><div class="card">'+(PL.length?"":'<span class="mut">Nenhum plantio lançado ainda.</span>')+PL.map(function(l){var ok=l.status==="plantou";return '<div class="li"><div><b>'+(ok?esc(l.fazenda||"Plantio")+(l.talhao?" · talhão "+esc(l.talhao):""):esc(ST[l.status]||l.status))+'</b><small>'+dt(l.data)+(ok&&l.variedade?" · "+esc(l.variedade):"")+(l.equipe?" · "+esc(l.equipe):"")+(N[l.criado_por]?" · "+esc(N[l.criado_por]):"")+'</small>'+(l.obs?'<small>'+esc(l.obs)+'</small>':"")+(podeApagarP(l)?'<button class="d" data-px="'+esc(l.id)+'">Apagar</button>':"")+'</div><div class="v">'+(ok?ha(l.hectares)+" ha":"—")+'</div></div>'}).join("")+'</div>';
+ if(adm()&&PL.length)h+='<p><button class="s" id="pcsv">Baixar plantios (CSV)</button></p>';
+ return h}
+function ligarPlantio(p,PL){
+ var ps=$("ps");ps.onchange=function(){$("pc").style.display=ps.value==="plantou"?"":"none"};
+ $("fp").onsubmit=function(ev){ev.preventDefault();var st=ps.value,ok=st==="plantou",hh=ok?num($("ph").value):0,fz=$("pfz").value.trim();
+  if(!$("pd").value){msg("m3","Escolha a data.");return}
+  if(ok&&!fz){msg("m3","Digite a fazenda.");return}
+  if(ok&&!(hh>0)){msg("m3","Digite os hectares plantados. Ex.: 12,5");return}
+  if(ok&&hh>500){msg("m3","Hectares acima de 500 em um dia. Confira o valor.");return}
+  function nm(id){var v=num($(id).value);return isFinite(v)&&String($(id).value).trim()?v:null}
+  var b=ev.target.querySelector("button[type=submit]");b.disabled=true;msg("m3","");
+  sb.from("plantios").insert({projeto_id:p.id,data:$("pd").value,status:st,fazenda:ok?fz:null,talhao:ok?($("ptl").value.trim()||null):null,variedade:ok?($("pv").value.trim()||null):null,hectares:hh,equipe:ok?($("pe").value.trim()||null):null,horimetro_inicial:ok?nm("phi"):null,horimetro_final:ok?nm("phf"):null,obs:$("po").value.trim()||null,criado_por:eu.id}).then(function(r){if(r.error){b.disabled=false;msg("m3",erroMsg(r.error));return}telaProj()})};
+ [].forEach.call(document.querySelectorAll("[data-px]"),function(x){x.onclick=function(){if(x.getAttribute("data-c")!=="1"){x.setAttribute("data-c","1");x.textContent="Confirmar?";return}sb.from("plantios").delete().eq("id",x.getAttribute("data-px")).then(function(r){if(r.error){msg("m",erroMsg(r.error));return}telaProj()})}});
+ var c=$("pcsv");if(c)c.onclick=function(){var rows=[["Data","Situação","Fazenda","Talhão","Variedade","Hectares","Equipe/máquina","Horímetro inicial","Horímetro final","Observação"]].concat(PL.map(function(l){return[dt(l.data),ST[l.status]||l.status,l.fazenda||"",l.talhao||"",l.variedade||"",String(l.hectares).replace(".",","),l.equipe||"",l.horimetro_inicial==null?"":String(l.horimetro_inicial).replace(".",","),l.horimetro_final==null?"":String(l.horimetro_final).replace(".",","),l.obs||""]}));var csv="﻿"+rows.map(function(r){return r.map(function(x){return'"'+String(x).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=("plantios-"+p.nome).replace(/[^a-zA-Z0-9]+/g,"-")+".csv";document.body.appendChild(a);a.click();a.remove()}
+}
+
 /* ---------- Projeto ---------- */
 function telaProj(){
  shell('<button class="bk" id="vt">← Projetos</button><div id="m"></div><div id="c"><p class="mut">Carregando…</p></div>');
  $("vt").onclick=function(){view={t:"home"};render()};
- Promise.all([sb.from("projetos").select("*").eq("id",view.id).maybeSingle(),sb.from("lancamentos").select("*").eq("projeto_id",view.id).order("data",{ascending:false})]).then(function(r){
-  if(r[0].error||r[1].error||!r[0].data){$("c").innerHTML="";msg("m",r[0].error||r[1].error?erroMsg(r[0].error||r[1].error):"Projeto não encontrado.");return}
-  var p=r[0].data,L=r[1].data||[];
-  var h='<h1>'+esc(p.nome)+'</h1><p class="mut">'+esc(p.cliente||"")+'</p>'+blocoTot(totais(L));
+ Promise.all([sb.from("projetos").select("*").eq("id",view.id).maybeSingle(),sb.from("lancamentos").select("*").eq("projeto_id",view.id).order("data",{ascending:false}),sb.from("plantios").select("*").eq("projeto_id",view.id).order("data",{ascending:false}).order("criado_em",{ascending:false}),sb.from("perfis").select("id,nome,email")]).then(function(r){
+  var er=r[0].error||r[1].error||r[2].error;if(er||!r[0].data){$("c").innerHTML="";msg("m",er?erroMsg(er):"Projeto não encontrado.");return}
+  var p=r[0].data,L=r[1].data||[],PL=r[2].data||[],N={};(r[3].data||[]).forEach(function(u){N[u.id]=u.nome||u.email});
+  var h='<h1>'+esc(p.nome)+'</h1><p class="mut">'+esc(p.cliente||"")+'</p>'+plantioHTML(PL,N)+'<h2>Custos e faturamento</h2>'+blocoTot(totais(L));
   h+='<h2>Novo lançamento</h2><div class="card"><div id="m2"></div><form id="fl" novalidate>'
    +(adm()?'<label for="lt">Tipo</label><select id="lt"><option value="custo">Custo (gasto)</option><option value="receita">Faturamento (receita)</option></select>':'<input type="hidden" id="lt" value="custo">')
    +'<div class="row"><div><label for="ld">Data</label><input id="ld" type="date" value="'+hoje()+'"></div><div><label for="lv">Valor (R$)</label><input id="lv" inputmode="decimal" placeholder="0,00"></div></div>'
@@ -104,7 +136,7 @@ function telaProj(){
    +'<label for="la">Foto da nota (opcional)</label><input id="la" type="file" accept="image/*,application/pdf" capture="environment" style="padding:9px"><p style="margin:14px 0 0"><button class="p" type="submit" style="width:100%">Lançar</button></p></form></div>';
   h+='<h2>Lançamentos</h2><div class="card" id="ll">'+(L.length?"":'<span class="mut">Nenhum lançamento ainda.</span>')+L.map(function(l){return '<div class="li"><div><b>'+esc(l.descricao)+'</b><small>'+dt(l.data)+" · "+(l.tipo==="receita"?"Faturamento":esc(l.categoria||"Custo"))+(l.nota_numero?" · NF "+esc(l.nota_numero):"")+'</small>'+(l.nota_arquivo?'<a class="l" href="#" data-n="'+esc(l.nota_arquivo)+'">Ver nota</a> ':"")+''+(podeApagar(l)?'<button class="d" data-x="'+esc(l.id)+'" data-f="'+esc(l.nota_arquivo||"")+'">Apagar</button>':"")+'</div><div class="v '+(l.tipo==="receita"?"pos":"")+'">'+(l.tipo==="receita"?"+ ":"")+brl(l.valor)+'</div></div>'}).join("")+'</div>';
   if(adm())h+='<h2>Equipe neste projeto</h2><div class="card" id="eqp"></div><p><button class="s" id="csv">Baixar planilha (CSV)</button></p>';
-  $("c").innerHTML=h;
+  $("c").innerHTML=h;ligarPlantio(p,PL);
   $("fl").onsubmit=function(ev){ev.preventDefault();var v=num($("lv").value),ds=$("ls").value.trim();if(!ds){msg("m2","Escreva a descrição.");return}if(!(v>0)){msg("m2","Digite um valor maior que zero. Ex.: 1.250,90");return}if(!$("ld").value){msg("m2","Escolha a data.");return}
    var b=ev.target.querySelector("button[type=submit]");b.disabled=true;msg("m2","");
    var f=$("la").files&&$("la").files[0],arq=null,up=Promise.resolve();
@@ -127,7 +159,7 @@ function telaEquipe(){
  $("tP").onclick=function(){view={t:"home"};render()};
  Promise.all([sb.from("projetos").select("*").order("nome"),sb.from("perfis").select("*").order("email"),sb.from("convites").select("*").order("criado_em",{ascending:false})]).then(function(r){
   var e=r[0].error||r[1].error||r[2].error;if(e){$("c").innerHTML="";msg("m",erroMsg(e));return}
-  var P=r[0].data||[],U=r[1].data||[],C=r[2].data||[],h='<h2>Convidar alguém</h2><div class="card"><div id="m2"></div><form id="fc" novalidate><label for="ce">E-mail da pessoa</label><input id="ce" type="email" inputmode="email" autocomplete="off"><label for="cp">Papel</label><select id="cp"><option value="colaborador">Colaborador (lança custos)</option><option value="admin">Administrador (vê tudo)</option></select><label>Projetos</label>'+(P.length?P.map(function(p){return '<label class="chk"><input type="checkbox" name="cj" value="'+esc(p.id)+'"> '+esc(p.nome)+'</label>'}).join(""):'<span class="mut">Crie um projeto antes.</span>')+'<p style="margin:14px 0 0"><button class="p" type="submit">Criar convite</button></p></form></div>';
+  var P=r[0].data||[],U=r[1].data||[],C=r[2].data||[],h='<h2>Convidar alguém</h2><div class="card"><div id="m2"></div><form id="fc" novalidate><label for="ce">E-mail da pessoa</label><input id="ce" type="email" inputmode="email" autocomplete="off"><label for="cp">Papel</label><select id="cp"><option value="colaborador">Colaborador (lança plantio e custos)</option><option value="admin">Administrador (vê tudo)</option></select><label>Projetos</label>'+(P.length?P.map(function(p){return '<label class="chk"><input type="checkbox" name="cj" value="'+esc(p.id)+'"> '+esc(p.nome)+'</label>'}).join(""):'<span class="mut">Crie um projeto antes.</span>')+'<p style="margin:14px 0 0"><button class="p" type="submit">Criar convite</button></p></form></div>';
   var pend=C.filter(function(c){return!c.usado});
   h+='<h2>Convites pendentes</h2><div class="card">'+(pend.length?pend.map(function(c){return '<div class="li"><div><b>'+esc(c.email)+'</b><small>'+esc(c.papel)+'</small><div class="row" style="margin-top:8px"><button class="s" data-w="'+esc(c.email)+'">WhatsApp</button><button class="s" data-e="'+esc(c.email)+'">E-mail</button><button class="d" data-d="'+esc(c.email)+'">Cancelar</button></div></div></div>'}).join(""):'<span class="mut">Nenhum convite pendente.</span>')+'</div>';
   h+='<h2>Pessoas com acesso</h2><div class="card">'+U.map(function(u){return '<div class="li"><div><b>'+esc(u.nome||u.email)+'</b><small>'+esc(u.email)+" · "+esc(u.papel)+'</small></div>'+(u.id!==eu.id?'<button class="d" data-r="'+esc(u.id)+'">Remover</button>':"")+'</div>'}).join("")+'</div>';

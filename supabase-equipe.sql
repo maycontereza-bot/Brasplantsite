@@ -136,3 +136,54 @@ create policy notas_enviar on storage.objects for insert
 drop policy if exists notas_apagar on storage.objects;
 create policy notas_apagar on storage.objects for delete
   using (bucket_id = 'notas' and eh_admin());
+
+-- ============================================================
+-- Plantio diário: cada colaborador lança os hectares do dia
+-- (pode rodar de novo com segurança; não apaga dados)
+-- ============================================================
+create table if not exists plantios (
+  id uuid primary key default gen_random_uuid(),
+  projeto_id uuid not null references projetos on delete cascade,
+  data date not null default current_date,
+  status text not null default 'plantou' check (status in ('plantou','chuva','manutencao','outro')),
+  fazenda text,
+  talhao text,
+  variedade text,
+  hectares numeric(10,2) not null default 0 check (hectares >= 0 and hectares <= 500),
+  equipe text,
+  horimetro_inicial numeric(10,1),
+  horimetro_final numeric(10,1),
+  obs text,
+  criado_por uuid references perfis default auth.uid(),
+  criado_em timestamptz default now(),
+  check (status <> 'plantou' or hectares > 0)
+);
+create index if not exists plantios_projeto_data on plantios (projeto_id, data desc);
+
+alter table plantios enable row level security;
+
+-- Vê: administrador, ou membro do projeto
+drop policy if exists plantios_ler on plantios;
+create policy plantios_ler on plantios for select
+  using (eh_admin() or eh_membro(projeto_id));
+-- Lança: administrador, ou membro do projeto, sempre em nome dele mesmo
+drop policy if exists plantios_inserir on plantios;
+create policy plantios_inserir on plantios for insert
+  with check (eh_admin() or (eh_membro(projeto_id) and criado_por = auth.uid()));
+-- Apaga: administrador, ou quem lançou, em até 24 horas
+drop policy if exists plantios_apagar on plantios;
+create policy plantios_apagar on plantios for delete
+  using (eh_admin() or (criado_por = auth.uid() and criado_em > now() - interval '1 day'));
+-- Corrigir: só administrador
+drop policy if exists plantios_editar on plantios;
+create policy plantios_editar on plantios for update
+  using (eh_admin()) with check (eh_admin());
+
+-- Colaborador precisa ver o nome de quem lançou (colegas do mesmo projeto)
+create or replace function public.eh_colega(u uuid) returns boolean
+language sql security definer stable set search_path = public as $$
+  select exists (select 1 from membros a join membros b on a.projeto_id = b.projeto_id
+                 where a.user_id = auth.uid() and b.user_id = u)
+$$;
+drop policy if exists perfis_mesmo_projeto on perfis;
+create policy perfis_mesmo_projeto on perfis for select using (eh_colega(id));
