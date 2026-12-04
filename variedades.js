@@ -28,8 +28,8 @@ var VAR=[
 {n:"IACCTC05-8069",m:"",a:["r"],e:["i","m"],d:["Responde à irrigação","Resistente a carvão, ferrugens, escaldadura e mosaico"],o:"Ambientes restritivos do Cerrado; mais competitiva de abril a agosto."},
 {n:"IACCTC07-8008",m:"",a:["f","r"],e:["i","m","f"],d:["Produtividade acima da RB867515","Alta população de colmos","Resistente a carvão, ferrugens, escaldadura e mosaico"],o:"Vai bem em sequeiro (restritivo) e com irrigação complementar (favorável); colheita do outono à primavera."},
 {n:"IACCTC07-8044",m:"",a:["f"],e:["i","m"],d:["Alto teor de açúcar por longo período","Responde à irrigação","Longevidade do canavial"],o:"Ambientes superiores; mais competitiva de abril a agosto."},
-{n:"IAC07-2361",m:"",a:[],e:["m","f"],d:["Alta produtividade","Fechamento rápido de entrelinhas","Rusticidade","Rara floração"],o:"Selecionada em Ribeirão Preto (SP); maturação de julho a outubro."},
-{n:"IACCTC09-6166",m:"",a:["f","m","r"],e:["i","m","f"],d:["PUI longo","Alta produtividade","Adaptável a vários ambientes","Porte ereto"],o:"Maturação de maio a outubro; boa adaptação à mecanização."},
+{n:"IAC07-2361",m:"",a:[],e:["m","f"],d:["Alta produtividade","Fechamento rápido de entrelinhas","Rusticidade","Rara floração","Porte semiereto","Boa resistência ao acamamento"],o:"Selecionada em Ribeirão Preto (SP); maturação de julho a outubro."},
+{n:"IACCTC09-6166",m:"",a:["f","m","r"],e:["i","m","f"],d:["PUI longo","Alta produtividade","Adaptável a vários ambientes","Porte semiereto","População uniforme de colmos"],o:"Maturação de maio a outubro; boa adaptação à mecanização."},
 {n:"IACSP95-5000",m:"",a:["r"],e:[],d:["Adaptada a regiões secas"],o:"Cultivada em regiões com déficit hídrico."},
 {n:"IACSP95-5094",m:"",a:["r"],e:[],d:["Adaptada a regiões secas"],o:"Cultivada em regiões com déficit hídrico."},
 {n:"IAC91-1099",m:"",a:["r"],e:[],d:["Adaptada a regiões secas"],o:"Cultivada em regiões com déficit hídrico."},
@@ -44,5 +44,7 @@ var VAR=[
 {n:"CTC3445",m:"",a:["r"],e:["f"],d:["Muito rústica","Crescimento rápido","Não floresce"],o:"Ambientes de menor potencial produtivo; colheita no fim de safra."},
 {n:"CTC23",m:"",a:["f","m"],e:["m","f"],d:["Alto teor de sacarose","Tolerância à seca","Soqueiras longevas","Tolerante à broca"],o:"Ambientes de médio a alto potencial, com destaque onde há mais déficit hídrico."},
 {n:"CTC24",m:"",a:["f","m"],e:["f"],d:["Alta produtividade","Excelente brotação","Perfilhamento muito alto","Soqueiras longevas"],o:"Ambientes de médio a alto potencial; colheita no fim de safra."},
-{n:"CTCAdvana2",m:"",a:["r"],e:["i","m"],d:["Consistência de resultados","Alta produtividade","Boa sanidade","PUI longo"],o:"Adaptada a ambientes restritivos; colheita do início ao meio da safra."},
-{n:"Tecna3902",m:"",a:["f"],e:["i","m"],d:["Ganho de ATR por hectare sobre os padrões"],o:"Ambientes favoráveis; recomendada para Piracicaba, Ribeirão Preto, São Carlos e Assis; colheita de abril a agosto."}];
+{n:"CTC9010",m:"",a:["m","r"],e:["m"],o:"Ambientes C e D; colheita de junho a agosto. Em regiões mais secas, irrigação recomendada; indicado o uso de maturador (fonte: CTC)."},
+{n:"CTC9011",m:"",a:["m","r"],e:["m"],o:"Ambientes C e D; colheita de junho a agosto. Em regiões mais secas, irrigação recomendada; indicado o uso de maturador (fonte: CTC)."},
+{n:"CTCAdvana2",m:"",a:["m","r"],e:["i","m","f"],d:["Alta produtividade","Boa sanidade","PUI longo","Porte ereto","Brotação de plantio e de soqueira","Eficiente na colheita mecanizada"],o:"Ambientes C, D e E; colheita de maio a setembro, com longo período de utilização industrial."},
+{n:"Tecna3902",m:"Maturação precoce média",a:["f","m"],e:["i","m"],d:["Ganho de ATR por hectare sobre os padrões","Boa brotação de plantio e de soqueira","Perfilhamento consistente","Porte ereto","Baixo florescimento"],o:"Ambientes A, B e C; janela de manejo de abril a agosto; recomendada para Piracicaba, Ribeirão Preto, São Carlos e Assis."}];
