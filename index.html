@@ -221,7 +221,7 @@ footer .fl{display:flex;align-items:center;gap:10px;font:800 20px Archivo,"Helve
 // ====== EDITE AQUI ======
 var WHATS="5519999467080"; // Gonzaga (cotações) — recebe todas as mensagens do site. DDI + DDD + número, só dígitos
 var WHATS_EMPRESA="5519999752647"; // WhatsApp da empresa
-var EMAIL_COPIA="maycontereza@gmail.com"; // recebe uma cópia de cada cotação (FormSubmit; ativar no 1º e-mail)
+var EMAIL_COPIA="8bac12ec1d436b73d5480e519f088899"; // código do FormSubmit (no lugar do e-mail, para não expor o endereço) // recebe uma cópia de cada cotação (FormSubmit; ativar no 1º e-mail)
 function copiaEmail(assunto,texto,nome){try{fetch("https://formsubmit.co/ajax/"+EMAIL_COPIA,{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:assunto,_template:"box",_captcha:"false",Nome:nome||"",Mensagem:texto,Enviado:new Date().toLocaleString("pt-BR")})}).catch(function(){})}catch(e){}}
 // a: ambientes (f=favorável, m=intermediário, r=restritivo) | e: época de colheita (i=início, m=meio, f=fim). Vazio = consulte a equipe.
 var VARIEDADES=VAR.map(function(x){return x.n});
