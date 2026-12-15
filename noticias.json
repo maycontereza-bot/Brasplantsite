@@ -1,8 +1,47 @@
-{"atualizado": "14/12/2026", "itens": [
-{"titulo": "Chuva pode deixar 34 milhões de t de cana para 2027", "resumo": "A Datagro calcula que esse volume ficará no campo até março de 2027 no Centro-Sul. O excesso de dias parados complica o fim da safra.", "fonte": "NX1", "link": "https://nx1.com.br/2026/12/11/chuvas-atrasam-colheita-de-cana-e-podem-deixar-34-milhoes-de-toneladas-no-campo-no-centro-sul/"},
-{"titulo": "Senado aprova proteção mais longa para variedades de cana", "resumo": "O direito sobre novas cultivares passaria de 15 para 25 anos. O texto ainda depende de sanção presidencial.", "fonte": "NovaCana", "link": "https://www.novacana.com/noticias/senado-aprova-ampliacao-da-protecao-para-cultivares-de-cana-e-especies-florestais"},
-{"titulo": "Calor e umidade aumentam risco de podridão vermelha", "resumo": "A doença avança mais entre dezembro e abril e se espalha principalmente por material de plantio contaminado. Usar mudas sadias é a principal prevenção.", "fonte": "BRA 1", "link": "https://www.bra1.com.br/agronegocio/id-738153/calor_e_chuva_favorecem_podridao_vermelha_que_apodrece_a_cana__veja_como_evitar"},
-{"titulo": "Usina Pitangueiras espera moagem recorde", "resumo": "A empresa prevê processar 4,1 milhões de t em 2026/27 e projeta 4,5 milhões no ciclo seguinte. A qualidade da matéria-prima, porém, está abaixo da média histórica.", "fonte": "NovaCana", "link": "https://www.novacana.com/noticias/pitangueiras-preve-moagem-recorde-de-4-1-milhoes-de-toneladas-em-2026-27"},
-{"titulo": "Usina de Fátima do Sul (MS) avança com ampliação", "resumo": "A obra tem investimento de referência de R$ 180 milhões. A empresa assumiu compensação ambiental de R$ 592 mil.", "fonte": "A Crítica", "link": "https://acritica.net/economia/usina-fatima-do-sul-agro-energetica-ampliacao-180-milhoes-compensacao-ambiental-imasul/"},
-{"titulo": "Etanol de cana ganha espaço no transporte marítimo", "resumo": "Um comitê da Organização Marítima Internacional aprovou um índice inicial de emissões para o combustível. É um passo para abrir um novo mercado a partir da próxima década.", "fonte": "Canal Rural", "link": "https://www.canalrural.com.br/agricultura/etanol-brasileiro-obtem-reconhecimento-internacional-para-abastecer-navios/"}
-]}
+{
+"atualizado": "15/12/2026",
+"itens": [
+{
+"titulo": "Chuva deve deixar mais de 35 milhões de t de cana no campo",
+"resumo": "As chuvas seguram a colheita no Centro-Sul e parte da cana ficará para a próxima safra. O atraso já pesa na produção de açúcar.",
+"fonte": "Brasilagro",
+"link": "https://www.brasilagro.com.br/conteudo/chuvas-devem-deixar-mais-de-35-milhoes-de-toneladas-de-cana-no-campo.html"
+},
+{
+"titulo": "Empresas veem moagem de cerca de 654 milhões de t em 2027/28",
+"resumo": "Levantamento com 13 empresas dá as primeiras estimativas para a safra seguinte. Sinaliza um ciclo grande e demanda firme por cana.",
+"fonte": "NovaCana",
+"link": "https://www.novacana.com/noticias/primeiros-olhares-para-2027-28-13-empresas-estimam-654-37-milhoes-de-toneladas-de-cana"
+},
+{
+"titulo": "El Niño forte deve durar até pelo menos março de 2027",
+"resumo": "A ONU avisa que o fenômeno segue ativo por mais alguns meses. Vale planejar o plantio de olho no clima.",
+"fonte": "NovaCana",
+"link": "https://www.novacana.com/noticias/el-nino-mais-forte-ja-registrado-deve-durar-ate-pelo-menos-marco-de-2027-diz-onu"
+},
+{
+"titulo": "CTC abre fábrica de sementes sintéticas de cana",
+"resumo": "A unidade em Piracicaba mira dobrar a produtividade do canavial até 2040. O material deve chegar ao campo a partir da safra 2027/28.",
+"fonte": "Brasilagro",
+"link": "https://www.brasilagro.com.br/conteudo/ctc-inaugura-unidade-para-produzir-semente-sintetica-de-cana-em-sp.html"
+},
+{
+"titulo": "Calor e umidade aumentam risco de podridão vermelha",
+"resumo": "A doença avança mais entre dezembro e abril e se espalha principalmente por material de plantio contaminado. Usar mudas sadias é a principal prevenção.",
+"fonte": "BRA 1",
+"link": "https://www.bra1.com.br/agronegocio/id-738153/calor_e_chuva_favorecem_podridao_vermelha_que_apodrece_a_cana__veja_como_evitar"
+},
+{
+"titulo": "Senado aprova proteção mais longa para variedades de cana",
+"resumo": "O direito sobre novas cultivares passaria de 15 para 25 anos. O texto ainda depende de sanção presidencial.",
+"fonte": "NovaCana",
+"link": "https://www.novacana.com/noticias/senado-aprova-ampliacao-da-protecao-para-cultivares-de-cana-e-especies-florestais"
+},
+{
+"titulo": "Usina de Fátima do Sul (MS) avança com ampliação",
+"resumo": "A obra tem investimento de referência de R$ 180 milhões. A empresa assumiu compensação ambiental de R$ 592 mil.",
+"fonte": "A Crítica",
+"link": "https://acritica.net/economia/usina-fatima-do-sul-agro-energetica-ampliacao-180-milhoes-compensacao-ambiental-imasul/"
+}
+]
+}
