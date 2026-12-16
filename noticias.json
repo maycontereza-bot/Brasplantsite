@@ -1,47 +1,47 @@
 {
-"atualizado": "15/12/2026",
-"itens": [
-{
-"titulo": "Chuva deve deixar mais de 35 milhões de t de cana no campo",
-"resumo": "As chuvas seguram a colheita no Centro-Sul e parte da cana ficará para a próxima safra. O atraso já pesa na produção de açúcar.",
-"fonte": "Brasilagro",
-"link": "https://www.brasilagro.com.br/conteudo/chuvas-devem-deixar-mais-de-35-milhoes-de-toneladas-de-cana-no-campo.html"
-},
-{
-"titulo": "Empresas veem moagem de cerca de 654 milhões de t em 2027/28",
-"resumo": "Levantamento com 13 empresas dá as primeiras estimativas para a safra seguinte. Sinaliza um ciclo grande e demanda firme por cana.",
-"fonte": "NovaCana",
-"link": "https://www.novacana.com/noticias/primeiros-olhares-para-2027-28-13-empresas-estimam-654-37-milhoes-de-toneladas-de-cana"
-},
-{
-"titulo": "El Niño forte deve durar até pelo menos março de 2027",
-"resumo": "A ONU avisa que o fenômeno segue ativo por mais alguns meses. Vale planejar o plantio de olho no clima.",
-"fonte": "NovaCana",
-"link": "https://www.novacana.com/noticias/el-nino-mais-forte-ja-registrado-deve-durar-ate-pelo-menos-marco-de-2027-diz-onu"
-},
-{
-"titulo": "CTC abre fábrica de sementes sintéticas de cana",
-"resumo": "A unidade em Piracicaba mira dobrar a produtividade do canavial até 2040. O material deve chegar ao campo a partir da safra 2027/28.",
-"fonte": "Brasilagro",
-"link": "https://www.brasilagro.com.br/conteudo/ctc-inaugura-unidade-para-produzir-semente-sintetica-de-cana-em-sp.html"
-},
-{
-"titulo": "Calor e umidade aumentam risco de podridão vermelha",
-"resumo": "A doença avança mais entre dezembro e abril e se espalha principalmente por material de plantio contaminado. Usar mudas sadias é a principal prevenção.",
-"fonte": "BRA 1",
-"link": "https://www.bra1.com.br/agronegocio/id-738153/calor_e_chuva_favorecem_podridao_vermelha_que_apodrece_a_cana__veja_como_evitar"
-},
-{
-"titulo": "Senado aprova proteção mais longa para variedades de cana",
-"resumo": "O direito sobre novas cultivares passaria de 15 para 25 anos. O texto ainda depende de sanção presidencial.",
-"fonte": "NovaCana",
-"link": "https://www.novacana.com/noticias/senado-aprova-ampliacao-da-protecao-para-cultivares-de-cana-e-especies-florestais"
-},
-{
-"titulo": "Usina de Fátima do Sul (MS) avança com ampliação",
-"resumo": "A obra tem investimento de referência de R$ 180 milhões. A empresa assumiu compensação ambiental de R$ 592 mil.",
-"fonte": "A Crítica",
-"link": "https://acritica.net/economia/usina-fatima-do-sul-agro-energetica-ampliacao-180-milhoes-compensacao-ambiental-imasul/"
-}
-]
+ "atualizado": "16/12/2026",
+ "itens": [
+  {
+   "titulo": "Açúcar do Centro-Sul mais que dobra na 2ª quinzena de novembro",
+   "resumo": "Dados do governo mostram a produção de açúcar na região subindo 110% no período. Indica ritmo forte de moagem quando o tempo ajuda.",
+   "fonte": "NovaCana",
+   "link": "https://www.novacana.com/noticias/producao-de-acucar-do-centro-sul-salta-110-na-2-quinzena-de-novembro-aponta-governo"
+  },
+  {
+   "titulo": "Custo médio do setor em 2025/26 ficou em R$ 330,72 por tonelada",
+   "resumo": "Levantamento traz o custo dos produtos sucroenergéticos vendidos na safra passada. Serve de referência para negociar e planejar margens.",
+   "fonte": "NovaCana",
+   "link": "https://www.novacana.com/noticias/custo-medio-dos-produtos-sucroenergeticos-vendidos-em-2025-26-foi-de-r-330-72-t"
+  },
+  {
+   "titulo": "Manejo de terceiro eixo segura melhor a produtividade ao longo dos cortes",
+   "resumo": "Áreas com esse sistema perdem menos produção a cada corte, segundo a matéria. Pode pesar na decisão de quando renovar o canavial.",
+   "fonte": "NovaCana",
+   "link": "https://www.novacana.com/noticias/produtividade-de-quem-usa-manejo-de-terceiro-eixo-cai-menos-ao-longo-dos-cortes"
+  },
+  {
+   "titulo": "Pitangueiras prevê moagem recorde de 4,1 milhões de t",
+   "resumo": "A usina projeta 4,5 milhões de t para 2027/28 e estuda etanol de milho. Mostra uma unidade buscando crescer a oferta de cana.",
+   "fonte": "RPA News",
+   "link": "https://revistarpanews.com.br/usina-pitangueiras-projeta-moagem-recorde-de-41-milhoes-de-toneladas-na-safra-2026-27/"
+  },
+  {
+   "titulo": "Açúcar sobe no mercado após Índia liberar importação sem tarifa",
+   "resumo": "A mudança indiana animou os preços da commodity no fechamento de segunda. Ajuda a sustentar o preço do açúcar.",
+   "fonte": "Notícias Agrícolas",
+   "link": "https://www.noticiasagricolas.com.br/noticias/sucroenergetico/433026-acucar-fecha-em-alta-em-apos-india-liberar-importacoes-sem-tarifa.html"
+  },
+  {
+   "titulo": "Raízen detalha novas dívidas de R$ 13,7 bi e US$ 4,7 bi",
+   "resumo": "Os instrumentos fazem parte do plano de recuperação extrajudicial da empresa. Vale acompanhar o impacto no ritmo de investimento em canavial.",
+   "fonte": "RPA News",
+   "link": "https://revistarpanews.com.br/raizen-detalha-r-137-bilhoes-e-us-47-bilhoes-em-novos-instrumentos-de-divida/"
+  },
+  {
+   "titulo": "Empresas veem moagem de cerca de 654 milhões de t em 2027/28",
+   "resumo": "Levantamento com 13 empresas dá as primeiras estimativas para a safra seguinte. Sinaliza um ciclo grande e demanda firme por cana.",
+   "fonte": "NovaCana",
+   "link": "https://www.novacana.com/noticias/primeiros-olhares-para-2027-28-13-empresas-estimam-654-37-milhoes-de-toneladas-de-cana"
+  }
+ ]
 }
